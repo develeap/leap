@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEAP by Develeap — V5</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#08080e;--s:#12121f;--s2:#181830;--b:#1a1a32;--bh:rgba(99,102,241,0.25);--t:#b0b0cc;--d:#5a5a7a;--br:#eeeef8;--w:#fff;--p:#6366f1;--pl:#818cf8;--pg:rgba(99,102,241,0.08);--g:#10b981;--gg:rgba(16,185,129,0.08);--a:#f59e0b;--ag:rgba(245,158,11,0.08);--r:#ef4444;--rg:rgba(239,68,68,0.08);--c:#06b6d4;--cg:rgba(6,182,212,0.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+a{color:var(--pl);text-decoration:none}
+.w{max-width:920px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,14,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);height:50px;display:flex;align-items:center;padding:0 24px}
+.nb{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--br)}
+.ni{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,var(--p),var(--c));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff}
+.nr{margin-left:auto;display:flex;gap:3px}
+.nr a{font-size:11px;font-weight:500;color:var(--d);padding:5px 12px;border-radius:5px;transition:all 0.15s}
+.nr a:hover{color:var(--t);background:var(--s)}
+.cta{background:var(--p)!important;color:#fff!important;font-weight:600!important}
+hr{border:none;border-top:1px solid var(--b);margin:0}
+.hero{padding:96px 0 48px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--pg);border:1px solid var(--bh);padding:4px 14px;border-radius:100px;font-size:10px;font-weight:600;color:var(--pl);margin-bottom:20px}
+.hero h1{font-size:38px;font-weight:900;line-height:1.12;letter-spacing:-0.03em;color:var(--w);max-width:760px;margin:0 auto 14px}
+.hero h1 .gr{background:linear-gradient(135deg,var(--pl),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:15px;color:var(--d);max-width:620px;margin:0 auto 0;line-height:1.75}
+.sec{padding:48px 0}
+.lb{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.13em;color:var(--pl);margin-bottom:5px}
+h2{font-size:24px;font-weight:900;line-height:1.2;letter-spacing:-0.02em;color:var(--br);margin-bottom:8px}
+.sub{font-size:13.5px;color:var(--d);max-width:620px;line-height:1.75;margin-bottom:20px}
+h3{font-size:16px;font-weight:800;color:var(--br);margin:20px 0 6px}
+p{font-size:13px;color:var(--t);line-height:1.75;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.st{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:14px;text-align:center}
+.st .n{font-size:24px;font-weight:900;line-height:1}
+.st .l{font-size:9px;color:var(--d);margin-top:4px;font-weight:500;line-height:1.4}
+.st .sr{font-size:7.5px;color:var(--d);margin-top:2px;font-style:italic}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.c{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:16px}
+.c h4{font-size:13px;font-weight:700;color:var(--br);margin-bottom:4px}
+.c p{font-size:11.5px;color:var(--d);line-height:1.6;margin:0}
+.c .hi{font-size:10.5px;margin-top:6px;font-weight:600;line-height:1.5}
+.co{background:var(--s);border-left:3px solid var(--p);border-radius:0 8px 8px 0;padding:14px 16px;margin:14px 0}
+.co p{font-size:12px;line-height:1.7;margin:0}
+.co strong{color:var(--br)}
+.tl{position:relative;margin:14px 0;padding-left:24px}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--b)}
+.ti{position:relative;margin-bottom:14px}
+.ti::before{content:'';position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--p);background:var(--bg)}
+.ti.a::before{background:var(--p)}
+.tw{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--pl);margin-bottom:2px}
+.tt{font-size:13px;font-weight:700;color:var(--br);margin-bottom:2px}
+.td{font-size:11.5px;color:var(--d);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{background:var(--s2);border:1px solid var(--b);padding:2px 7px;border-radius:3px;font-size:9px;color:var(--t);font-weight:500}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.pc{background:var(--s);border:1px solid var(--b);border-radius:8px;padding:16px}
+.pc.feat{border-color:var(--p)}
+.pn{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--d);margin-bottom:3px}
+.pv{font-size:18px;font-weight:900;color:var(--br);line-height:1}
+.pu{font-size:10px;color:var(--d)}
+.ppd{font-size:10.5px;color:var(--t);margin-top:3px;line-height:1.5;margin-bottom:8px}
+.pc ul{list-style:none;padding:0}
+.pc li{font-size:10px;color:var(--t);padding:2px 0 2px 12px;position:relative;line-height:1.45}
+.pc li::before{content:'';position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;border:1.5px solid var(--g)}
+.pb{display:block;text-align:center;margin-top:10px;padding:7px;border-radius:5px;font-size:10.5px;font-weight:700;border:none;cursor:pointer}
+.pb.pp{background:var(--p);color:#fff}
+.pb.ps{background:transparent;color:var(--br);border:1px solid var(--b)}
+footer{padding:28px 0;text-align:center;border-top:1px solid var(--b);font-size:9px;color:var(--d)}
+@media(max-width:768px){.stats,.g2,.g3,.pr{grid-template-columns:1fr}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nb"><div class="ni">L</div>LEAP</div>
+<div class="nr">
+<a href="#shift">Shift</a>
+<a href="#what">What</a>
+<a href="#how">How</a>
+<a href="#offers">Offers</a>
+<a href="#abc">ABC</a>
+<a href="#" class="cta">Talk to Us</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero w">
+<div class="badge">V5 &bull; People + Harness + Agents + Training</div>
+<h1>Every tool has AI agents now.<br><span class="gr">75% of enterprises fail to make them work.</span></h1>
+<p class="hero-sub">GitHub, Snyk, Datadog, PagerDuty — they all ship agents. The technology isn't the problem. The problem is: who makes your codebase agent-ready, harnesses your agents for reliability, governs them across tools, and trains your teams to work alongside them? That's what Develeap's LEAP program does. DevOps engineers who show up with battle-tested agents, harness engineering methodology, and the ABC training program to make your teams self-sufficient.</p>
+</div>
+<hr>
+
+<!-- THE SHIFT -->
+<div class="sec w" id="shift">
+<div class="lb">The Industry Shift</div>
+<h2>From tool adoption to harness engineering.</h2>
+<p class="sub">The benchmark is clear. Every vendor ships agents. The winners aren't the ones with the best tools — they're the ones who built the harness that makes agents reliable. OpenAI, Anthropic, and Martin Fowler all converge on the same insight: the model is intelligence; the harness is what makes intelligence producible.</p>
+
+<div class="stats">
+<div class="st"><div class="n" style="color:var(--r)">75%</div><div class="l">of agentic AI implementations will fail</div><div class="sr">Forrester 2025</div></div>
+<div class="st"><div class="n" style="color:var(--a)">6%</div><div class="l">of orgs capture real value from AI</div><div class="sr">McKinsey 2025</div></div>
+<div class="st"><div class="n" style="color:var(--r)">-7.2%</div><div class="l">delivery stability with unmanaged AI</div><div class="sr">DORA 2024</div></div>
+<div class="st"><div class="n" style="color:var(--g)">+26%</div><div class="l">agent reliability from harness improvement alone</div><div class="sr">LangChain / Terminal Bench</div></div>
+</div>
+
+<h3>Why the tools alone aren't enough</h3>
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--r)">The harness gap</h4>
+<p>LangChain improved their coding agent from 52.8% to 66.5% pass rate without changing the model — just by improving the harness. OpenAI published "Harness Engineering" as a discipline. Anthropic published research on "Effective Harnesses for Long-Running Agents." The model isn't the bottleneck. The system around it is.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--a)">The readiness gap</h4>
+<p>Most codebases aren't agent-ready. GitHub analyzed 2,500+ repos and found structured AGENTS.md files dramatically improve agent output quality. The Agentic AI Foundation (Linux Foundation) now maintains the AGENTS.md standard. Without repo preparation, agents waste cycles on context-hunting.</p>
+</div>
+</div>
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--c)">The fragmentation gap</h4>
+<p>Your enterprise runs Snyk agents, Copilot agents, Datadog agents, PagerDuty agents. Each governed separately. Nobody connects them. Nobody measures combined DORA impact. Nobody trains your 50 engineers to work alongside all of them coherently.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--p)">The agentic debt gap</h4>
+<p>AI-generated code creates a new form of tech debt: code that passes tests but nobody understands. DORA 2025 found 30% of developers have low trust in AI code. Without governance, you accumulate "comprehension debt" — hundreds of PRs where the tests pass but the design intent is lost.</p>
+</div>
+</div>
+
+<div class="co">
+<p><strong>DORA 2025 key finding:</strong> "AI doesn't fix a team; it amplifies what's there." Strong practices (robust platforms, standardized patterns, CI/CD discipline) are prerequisites for safe AI agent adoption — not afterthoughts. This is why harness engineering and agent-ready preparation come BEFORE agent deployment.</p>
+</div>
+</div>
+<hr>
+
+<!-- WHAT LEAP IS -->
+<div class="sec w" id="what">
+<div class="lb">What LEAP Is</div>
+<h2>Four capabilities. Built by DevOps engineers. Not a platform.</h2>
+
+<div class="g2">
+<div class="c" style="border-top:3px solid var(--p)">
+<h4>1. DevOps Engineers Armed with Agents</h4>
+<p>Practitioners who've been deploying infrastructure for 6+ years — and who now show up equipped with battle-tested AI agents they've built and run in their own Dark Factory. They build agents, deploy agents, and know how to make YOUR existing tool agents work together.</p>
+<div class="hi" style="color:var(--pl)">The engineer is the product. The agents are their tools. Together: 5x the throughput of a solo engineer.</div>
+</div>
+<div class="c" style="border-top:3px solid var(--g)">
+<h4>2. Harness Engineering</h4>
+<p>The discipline — formalized by OpenAI, Anthropic, and Martin Fowler — of building the system that makes agents reliable. Context engines. Validation gates. Digital twins for safe testing. Feedback loops for self-repair. Governance layers. We build harnesses for YOUR agents, not just deploy them and hope.</p>
+<div class="hi" style="color:var(--g)">LangChain got +26% agent reliability from harness work alone. No model change. Just better engineering around the model.</div>
+</div>
+</div>
+<div class="g2">
+<div class="c" style="border-top:3px solid var(--c)">
+<h4>3. Agent-Ready Preparation</h4>
+<p>Before you deploy agents, your codebase needs to be agent-ready. AGENTS.md files (now a Linux Foundation standard). Clean build/test entry points. Instructional linting. Separation of concerns. Digital twins for third-party APIs. We prepare your repos so agents succeed instead of thrash.</p>
+<div class="hi" style="color:var(--c)">GitHub's analysis of 2,500+ repos shows structured agent preparation dramatically improves output quality. This is the cheapest, highest-ROI intervention.</div>
+</div>
+<div class="c" style="border-top:3px solid var(--a)">
+<h4>4. ABC Training Program</h4>
+<p>Agenteer Boot Camp. 9 hands-on exercises. Three tracks: developers (working with agents), platform engineers (harness engineering + governance), engineering leaders (strategy + measurement). Graduates can implement and govern agents independently.</p>
+<div class="hi" style="color:var(--a)">The goal is self-sufficiency, not dependency. After ABC, your teams run this without us. We stay on retainer for new agents and methodology updates.</div>
+</div>
+</div>
+</div>
+<hr>
+
+<!-- WHAT OUR ENGINEERS BUILD AND BRING -->
+<div class="sec w">
+<div class="lb">What Our Engineers Bring</div>
+<h2>Agents we've built. Harnesses we've tested. Repos we've prepared.</h2>
+<p class="sub">Our engineers run their own Dark Factory — autonomous software delivery environments. When they deploy at your site, they bring this capability with them.</p>
+
+<div class="g3">
+<div class="c">
+<h4>Code review & verification agents</h4>
+<p>Go beyond native Copilot/GitLab Duo. Cross-repo impact analysis, compliance checks, behavioral testing. Works ALONGSIDE your existing tools.</p>
+</div>
+<div class="c">
+<h4>IaC automation agents</h4>
+<p>Terraform/K8s changes from tickets, drift detection, sandboxed plans, policy enforcement. Integrates with your existing IaC setup.</p>
+</div>
+<div class="c">
+<h4>Incident triage agents</h4>
+<p>Alert summarization, runbook proposals, constrained execution. Human-in-the-loop for production. Works with your PagerDuty/Datadog.</p>
+</div>
+</div>
+<div class="g3">
+<div class="c">
+<h4>Custom MCP servers</h4>
+<p>We build Model Context Protocol servers that connect agents to YOUR internal systems safely. Authentication, audit trails, rate limiting. 2-4 weeks per server.</p>
+</div>
+<div class="c">
+<h4>Agent harnesses</h4>
+<p>Validation gates, digital twins, feedback loops, rollback automation. The infrastructure that makes agents 26% more reliable before you touch the model.</p>
+</div>
+<div class="c">
+<h4>AGENTS.md & repo preparation</h4>
+<p>Structured agent entry points, instructional linting, clean test harnesses, architecture maps. The foundation everything else builds on.</p>
+</div>
+</div>
+
+<h3>Plus: governing YOUR existing tool agents</h3>
+<p>We don't ask you to replace Snyk, Copilot, or Datadog. We make them work together with unified governance, cross-tool policies, and combined DORA measurement.</p>
+<div class="tags" style="margin:8px 0">
+<div class="tag">GitHub Copilot</div><div class="tag">GitLab Duo</div><div class="tag">Snyk AI</div><div class="tag">SonarQube AI</div><div class="tag">Datadog Bits AI</div><div class="tag">PagerDuty SRE Agent</div><div class="tag">Terraform MCP</div><div class="tag">Port.io</div><div class="tag">Wiz AI-SPM</div><div class="tag">Claude Code</div><div class="tag">Cursor</div><div class="tag">OpenClaw / NemoClaw</div>
+</div>
+</div>
+<hr>
+
+<!-- HOW IT WORKS -->
+<div class="sec w" id="how">
+<div class="lb">How It Works</div>
+<h2>Week by week. Starting with the foundation.</h2>
+<p class="sub">The critical insight from DORA: strong practices must come BEFORE agents. That's why we start with preparation and harness work — not agent deployment.</p>
+
+<div class="tl">
+<div class="ti a">
+<div class="tw">Weeks 1-2 &bull; Assess & Prepare</div>
+<div class="tt">Agent-Ready Repository Assessment</div>
+<div class="td">Audit your codebase across 5 pillars: testability, documentation, architecture clarity, separation of concerns, environment reproducibility. Deliver AGENTS.md templates, prioritized refactoring roadmap, and DORA baseline. This is the cheapest, highest-ROI intervention — and it's sellable as a standalone service.</div>
+<div class="tags"><div class="tag">AGENTS.md</div><div class="tag">Codebase audit</div><div class="tag">DORA baseline</div><div class="tag">Readiness scoring</div><div class="tag">Roadmap</div></div>
+</div>
+<div class="ti a">
+<div class="tw">Weeks 3-5 &bull; Harness</div>
+<div class="tt">Build the agent harness</div>
+<div class="td">Design and implement the infrastructure that makes agents reliable: context engines, validation gates, digital twins for safe testing, feedback loops, governance layer. Build custom MCP servers to connect agents to your internal systems. This is harness engineering — the discipline that gets +26% reliability without changing the model.</div>
+<div class="tags"><div class="tag">Harness engineering</div><div class="tag">Custom MCPs</div><div class="tag">Validation gates</div><div class="tag">Digital twins</div><div class="tag">Policy-as-code</div></div>
+</div>
+<div class="ti a">
+<div class="tw">Weeks 6-10 &bull; Deploy & Pilot</div>
+<div class="tt">Agents running on 1-2 real teams</div>
+<div class="td">Deploy Develeap agents AND configure your existing tool agents on pilot teams. Agents start doing actual work. Our engineer is embedded, pair-working with your people, tuning harnesses, adjusting policies. DORA impact measured weekly.</div>
+<div class="tags"><div class="tag">Agent deployment</div><div class="tag">Pair working</div><div class="tag">Harness tuning</div><div class="tag">DORA measurement</div></div>
+</div>
+<div class="ti">
+<div class="tw">Weeks 11-14 &bull; Train</div>
+<div class="tt">ABC Agenteer Boot Camp</div>
+<div class="td">Three tracks for your team. Developers learn to work with agents. Platform engineers learn harness engineering and governance. Leaders learn strategy and measurement. After this, your team can operate and extend independently.</div>
+<div class="tags"><div class="tag">ABC Boot Camp</div><div class="tag">3 tracks</div><div class="tag">9 exercises</div><div class="tag">Hands-on</div></div>
+</div>
+<div class="ti">
+<div class="tw">Month 4+ &bull; Scale & Evolve</div>
+<div class="tt">Roll out + retainer</div>
+<div class="td">Scale to more teams. New agents added as we build them and as vendors ship new capabilities. Harnesses evolve. Agentic debt audits. Quarterly DORA review. Your team runs day-to-day; we keep the methodology and agent library evolving.</div>
+<div class="tags"><div class="tag">Rollout</div><div class="tag">New agents weekly</div><div class="tag">Agentic debt audit</div><div class="tag">DORA tracking</div></div>
+</div>
+</div>
+
+<div class="co">
+<p><strong>The Efficiency Dividend:</strong> When our Enablement Pod (senior architect + agentic envelope) completes a project in 20% of the traditional time, you capture the value of speed. We capture the margin of efficiency. Both sides win — and neither is paid by the hour.</p>
+</div>
+</div>
+<hr>
+
+<!-- OFFERS -->
+<div class="sec w" id="offers">
+<div class="lb">How to Work With Us</div>
+<h2>Start where you are. Build from there.</h2>
+
+<div class="pr">
+<div class="pc">
+<div class="pn">Agent-Ready Assessment</div>
+<div class="pv">$35-50K</div>
+<div class="pu">fixed / 2 weeks</div>
+<div class="ppd">Is your codebase ready for agents? We audit, deliver AGENTS.md, and build a roadmap.</div>
+<ul>
+<li>5-pillar codebase audit</li>
+<li>AGENTS.md creation</li>
+<li>DORA baseline measurement</li>
+<li>Harness readiness scoring</li>
+<li>Prioritized roadmap</li>
+</ul>
+<div class="pb ps">Fastest entry point</div>
+</div>
+<div class="pc feat">
+<div class="pn" style="color:var(--pl)">Full LEAP Program</div>
+<div class="pv">$150-400K</div>
+<div class="pu">milestone / 14 weeks</div>
+<div class="ppd">Assessment + harness + agent deployment + ABC training + rollout support.</div>
+<ul>
+<li>Everything in Assessment</li>
+<li>Agent harness engineering</li>
+<li>Custom MCP servers</li>
+<li>Agent deployment on pilot teams</li>
+<li>ABC training (up to 20 engineers)</li>
+<li>DORA before/after measurement</li>
+</ul>
+<div class="pb pp">Full transformation</div>
+</div>
+<div class="pc">
+<div class="pn">Embedded Engineer</div>
+<div class="pv">Monthly</div>
+<div class="pu">ongoing</div>
+<div class="ppd">A Develeap engineer on your team — armed with agents, harnesses, and the full LEAP toolkit.</div>
+<ul>
+<li>Dedicated DevOps engineer</li>
+<li>Deploys & maintains agents</li>
+<li>Builds harnesses & MCPs</li>
+<li>Trains your team continuously</li>
+<li>Agent library access</li>
+</ul>
+<div class="pb ps">Familiar model, upgraded</div>
+</div>
+<div class="pc">
+<div class="pn">ABC Training</div>
+<div class="pv">Per cohort</div>
+<div class="pu">4-6 weeks</div>
+<div class="ppd">Standalone Agenteer Boot Camp. Upskill your teams first.</div>
+<ul>
+<li>3 tracks (dev, platform, leaders)</li>
+<li>9 hands-on exercises</li>
+<li>Harness engineering module</li>
+<li>Customized to your stack</li>
+<li>Certification</li>
+</ul>
+<div class="pb ps">Training-first entry</div>
+</div>
+</div>
+
+<div class="co">
+<p><strong>The Embedded Engineer tier</strong> is the bridge between old Develeap and new Develeap. Same relationship customers already buy. Same dedicated engineer. But now they come with AI agents, harness engineering skills, a growing agent library, and ABC training capability. Same trust. 5x the output.</p>
+</div>
+</div>
+<hr>
+
+<!-- ABC -->
+<div class="sec w" id="abc">
+<div class="lb">Training</div>
+<h2>ABC — Agenteer Boot Camp</h2>
+<div class="g3">
+<div class="c">
+<h4>Developers</h4>
+<p>Working with AI agents. When to trust, when to verify. Prompt engineering for engineering. Managing agentic debt. Measuring personal AI impact.</p>
+</div>
+<div class="c">
+<h4>Platform / DevOps Engineers</h4>
+<p>Harness engineering. Building validation gates, digital twins, feedback loops. Custom MCP development. Cross-tool agent governance. DORA measurement with AI attribution.</p>
+</div>
+<div class="c">
+<h4>Engineering Leaders</h4>
+<p>AI engineering strategy. The Efficiency Dividend. Organizational design for agent-native teams. Governance frameworks. Honest AI ROI measurement.</p>
+</div>
+</div>
+</div>
+<hr>
+
+<!-- WHY DEVELEAP -->
+<div class="sec w">
+<div class="lb">Why Develeap</div>
+<h2>What we bring that nobody else combines.</h2>
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--pl)">vs. Tool vendors</h4>
+<p>They build agents for THEIR tool. They don't prepare your codebase, build harnesses across tools, or train your teams. They don't govern agents coherently across 15 different vendors.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--pl)">vs. Big consultancies</h4>
+<p>They have scale. They don't have DevOps practitioners who've built and run agents in production Dark Factories. They advise. We build, deploy, and train.</p>
+</div>
+</div>
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--pl)">vs. Platform companies</h4>
+<p>Port.io builds orchestration. GitHub builds Agent HQ. Someone still needs to implement, prepare repos, engineer harnesses, build MCPs, and train teams. That's us. We work WITH platforms.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--pl)">vs. DIY</h4>
+<p>75% fail when they try alone (Forrester). DORA says "AI amplifies what's there" — strong practices must come first. We've done this across dozens of environments. We know what breaks.</p>
+</div>
+</div>
+</div>
+<hr>
+
+<!-- BOTTOM LINE -->
+<div class="sec w">
+<div class="lb">The Bottom Line</div>
+<h2>Built by DevOps engineers. Delivered as engineers + harnesses + agents + training.</h2>
+<p>The industry benchmark is clear: every tool will have agents. The 6% of organizations that capture real value will be the ones who prepared their codebases, engineered their harnesses, governed their agents coherently, and trained their teams to work alongside AI.</p>
+<p>That's what LEAP delivers. Not another platform. Not another dashboard. DevOps engineers who show up with battle-tested agents, harness engineering methodology, agent-ready preparation, and the ABC program to make your teams independent.</p>
+<p style="color:var(--br);font-weight:700;margin-top:14px">People who build harnesses + agents that actually work + training that creates independence.</p>
+</div>
+
+<footer>
+<div class="w">
+<p><strong>LEAP by Develeap</strong> &bull; V5</p>
+<p style="margin-top:2px">Sources: DORA 2024/2025, Forrester 2025, McKinsey 2025, OpenAI, Anthropic, Martin Fowler, GitHub (2,500+ repos), LangChain, Linux Foundation (AGENTS.md), Cognizant 2026</p>
+</div>
+</footer>
+
+</body>
+</html>

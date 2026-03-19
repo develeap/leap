@@ -50,8 +50,9 @@ body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc}
   <div class="logo" onclick="home()"><div class="logo-i">L</div>LEAP</div>
   <div class="tabs">
     <div class="tab active" data-v="home" onclick="home()">Hub</div>
-    <div class="tab" data-v="v4" onclick="go('v4.html',this)"><span class="dot" style="background:#10b981"></span>V4 Current</div>
-    <div class="tab" data-v="v3" onclick="go('v3.html',this)"><span class="dot" style="background:#f59e0b"></span>V3</div>
+    <div class="tab" data-v="v5" onclick="go('v5.html',this)"><span class="dot" style="background:#10b981"></span>V5 Current</div>
+    <div class="tab" data-v="v4" onclick="go('v4.html',this)"><span class="dot" style="background:#f59e0b"></span>V4</div>
+    <div class="tab" data-v="v3" onclick="go('v3.html',this)"><span class="dot" style="background:#5a5a7a"></span>V3</div>
     <div class="tab" data-v="str" onclick="go('strategy.html',this)"><span class="dot" style="background:#a855f7"></span>Strategy</div>
   </div>
   <div class="desc" id="desc"></div>
@@ -65,14 +66,20 @@ body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc}
   <h1>LEAP <span>Version Hub</span></h1>
   <p class="lsub">LEAP product concept + strategic analysis. Click any version in the top bar — or pick below. V4 is the current version.</p>
   <div class="grid">
+    <div class="card" onclick="go('v5.html',document.querySelector('[data-v=v5]'))">
+      <div class="ctag green">V5 — Current</div>
+      <h3>Harness + Agents + Training</h3>
+      <p>Synthesizes all research. Harness Engineering (OpenAI/Fowler). AGENTS.md (Linux Foundation). Agentic Debt. MCP servers. Efficiency Dividend.</p>
+      <div class="key">Best of Claude + Gemini + ChatGPT. Evidence-based. Buildable tomorrow.</div>
+    </div>
     <div class="card" onclick="go('v4.html',document.querySelector('[data-v=v4]'))">
-      <div class="ctag green">V4 — Current</div>
+      <div class="ctag amber">V4</div>
       <h3>People + Agents + Training</h3>
       <p>DevOps engineers armed with agents + methodology + ABC training. Hybrid pricing.</p>
       <div class="key">HOW explained. Dark Factory. Embedded engineer bridge.</div>
     </div>
     <div class="card" onclick="go('v3.html',document.querySelector('[data-v=v3]'))">
-      <div class="ctag amber">V3 — Honest Pivot</div>
+      <div class="ctag dim">V3</div>
       <h3>Tool-Agnostic</h3>
       <p>After finding every vendor ships agents. "Make your tools work together."</p>
       <div class="key">75% failure rate. Organizational gap, not tech gap.</div>
@@ -88,6 +95,7 @@ body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc}
 
 <script>
 const descs={
+  'v5.html':'V5: Harness Engineering + Agent-Ready Prep + Battle-Tested Agents + ABC Training',
   'v4.html':'V4: DevOps Engineers + Their Own Agents + ABC Training + Hybrid Pricing',
   'v3.html':'V3: Tool-agnostic implementation — making existing tools work together',
   'strategy.html':'Full strategic analysis: market, options, plan, risks, messaging'
