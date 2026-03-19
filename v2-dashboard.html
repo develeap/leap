@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEAP - AI Delivery Governance Platform</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg:#0b0b12;--sidebar:#0e0e18;--surface:#131320;--surface2:#191930;
+    --border:#1c1c36;--border-h:rgba(99,102,241,0.25);
+    --text:#b8b8d0;--dim:#5e5e80;--bright:#eeeef8;--white:#fff;
+    --pri:#6366f1;--pri-l:#818cf8;--pri-g:rgba(99,102,241,0.1);
+    --grn:#10b981;--grn-g:rgba(16,185,129,0.1);
+    --amb:#f59e0b;--amb-g:rgba(245,158,11,0.1);
+    --red:#ef4444;--red-g:rgba(239,68,68,0.1);
+    --cyn:#06b6d4;--cyn-g:rgba(6,182,212,0.1);
+    --vio:#a855f7;--vio-g:rgba(168,85,247,0.1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+  /* Mock Banner */
+  .mock{position:fixed;top:0;left:0;right:0;z-index:999;background:linear-gradient(90deg,var(--pri),#06b6d4);text-align:center;padding:6px;font-size:11px;font-weight:700;color:#fff;letter-spacing:0.12em;text-transform:uppercase}
+
+  /* Sidebar */
+  .sb{width:240px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;padding-top:36px;flex-shrink:0}
+  .sb-brand{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+  .sb-logo{display:flex;align-items:center;gap:10px}
+  .sb-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--pri),var(--cyn));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px}
+  .sb-name{font-size:15px;font-weight:800;color:var(--bright);letter-spacing:-0.01em}
+  .sb-tag{font-size:9px;color:var(--dim);font-weight:600;letter-spacing:0.08em;margin-top:2px}
+  .sb-org{margin-top:12px;padding:8px 10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--text);font-weight:500;display:flex;align-items:center;justify-content:space-between}
+  .sb-org .orgname{color:var(--bright);font-weight:600}
+
+  .sb-nav{flex:1;padding:12px 10px;overflow-y:auto}
+  .sb-grp{margin-bottom:16px}
+  .sb-grp-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--dim);padding:0 10px;margin-bottom:6px}
+  .sb-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:12.5px;color:var(--dim);cursor:pointer;transition:all 0.12s;font-weight:500;margin-bottom:1px}
+  .sb-item:hover{background:var(--surface);color:var(--text)}
+  .sb-item.active{background:var(--pri-g);color:var(--pri-l);font-weight:600}
+  .sb-item .ic{width:16px;text-align:center;font-size:12px;flex-shrink:0}
+  .sb-item .badge{margin-left:auto;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:8px}
+  .sb-item .badge.grn{background:var(--grn-g);color:var(--grn)}
+  .sb-item .badge.amb{background:var(--amb-g);color:var(--amb)}
+  .sb-item .badge.pri{background:var(--pri-g);color:var(--pri-l)}
+
+  .sb-foot{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--grn),var(--cyn));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+  .sb-foot .uname{font-size:11.5px;font-weight:600;color:var(--text)}
+  .sb-foot .urole{font-size:9.5px;color:var(--dim)}
+
+  /* Main */
+  .main{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:36px}
+  .topbar{height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+  .topbar h2{font-size:14px;font-weight:700;color:var(--bright)}
+  .topbar-r{display:flex;gap:8px}
+  .btn{padding:5px 14px;border-radius:6px;font-size:11.5px;font-weight:600;cursor:pointer;border:none;transition:all 0.12s}
+  .btn-p{background:var(--pri);color:#fff}.btn-p:hover{background:var(--pri-l)}
+  .btn-g{background:transparent;color:var(--dim);border:1px solid var(--border)}.btn-g:hover{background:var(--surface);color:var(--text)}
+
+  .content{flex:1;overflow-y:auto;padding:20px 24px}
+  .view{display:none}.view.active{display:block}
+
+  /* Metric Cards */
+  .m-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+  .mc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .mc-lbl{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--dim);margin-bottom:6px}
+  .mc-val{font-size:24px;font-weight:900;letter-spacing:-0.03em;line-height:1}
+  .mc-chg{margin-top:6px;font-size:10.5px;font-weight:600;display:flex;align-items:center;gap:4px}
+  .mc-chg.up{color:var(--grn)}.mc-chg.dn{color:var(--red)}.mc-chg.flat{color:var(--dim)}
+
+  /* Two col */
+  .cols{display:grid;grid-template-columns:1fr 340px;gap:14px}
+
+  /* Panel */
+  .pnl{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .pnl-h{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .pnl-t{font-size:12px;font-weight:700;color:var(--bright)}
+  .pnl-a{font-size:10.5px;color:var(--pri-l);cursor:pointer;font-weight:600}
+
+  /* Table */
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px 16px;font-size:11.5px}
+  th{color:var(--dim);font-weight:600;font-size:9.5px;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border);background:rgba(19,19,32,0.5)}
+  td{border-bottom:1px solid rgba(28,28,54,0.4);color:var(--text)}
+  tr:hover td{background:rgba(99,102,241,0.02)}
+
+  .chip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:9.5px;font-weight:600}
+  .chip.grn{background:var(--grn-g);color:var(--grn)}
+  .chip.amb{background:var(--amb-g);color:var(--amb)}
+  .chip.red{background:var(--red-g);color:var(--red)}
+  .chip.pri{background:var(--pri-g);color:var(--pri-l)}
+  .chip.cyn{background:var(--cyn-g);color:var(--cyn)}
+  .chip.vio{background:var(--vio-g);color:var(--vio)}
+
+  /* DORA Gauge */
+  .dora-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .dora-g{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+  .dora-g .label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);margin-bottom:8px}
+  .dora-g .value{font-size:28px;font-weight:900;line-height:1}
+  .dora-g .sub{font-size:9.5px;color:var(--dim);margin-top:4px;font-weight:500}
+  .dora-g .trend{font-size:10px;font-weight:600;margin-top:6px}
+
+  /* Bars */
+  .bar-wrap{margin:6px 0}
+  .bar-lbl{font-size:10.5px;color:var(--dim);font-weight:500;margin-bottom:3px;display:flex;justify-content:space-between}
+  .bar-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px;transition:width 0.4s}
+
+  /* Activity */
+  .act{padding:10px 16px;border-bottom:1px solid rgba(28,28,54,0.4);display:flex;gap:10px;align-items:flex-start}
+  .act:last-child{border-bottom:none}
+  .act-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+  .act-txt{font-size:11px;color:var(--text);line-height:1.55}
+  .act-txt strong{color:var(--bright)}
+  .act-time{font-size:9.5px;color:var(--dim);margin-top:2px}
+
+  /* Agent catalog */
+  .ag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+  .ag-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all 0.15s;position:relative}
+  .ag-card:hover{border-color:var(--border-h);background:var(--surface2)}
+  .ag-card .ag-status{position:absolute;top:12px;right:12px}
+  .ag-card .ag-icon{font-size:24px;margin-bottom:8px}
+  .ag-card .ag-name{font-size:13px;font-weight:700;color:var(--bright);margin-bottom:3px}
+  .ag-card .ag-desc{font-size:10.5px;color:var(--dim);line-height:1.5;margin-bottom:8px}
+  .ag-card .ag-meta{display:flex;gap:6px;flex-wrap:wrap}
+  .ag-tag{font-size:8.5px;font-weight:600;padding:2px 6px;border-radius:3px;background:var(--surface2);color:var(--dim);border:1px solid var(--border)}
+
+  /* Policy rules */
+  .rule{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(28,28,54,0.4)}
+  .rule:last-child{border-bottom:none}
+  .rule-icon{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+  .rule-icon.block{background:var(--red-g);color:var(--red)}
+  .rule-icon.warn{background:var(--amb-g);color:var(--amb)}
+  .rule-icon.allow{background:var(--grn-g);color:var(--grn)}
+  .rule-name{font-size:11.5px;font-weight:600;color:var(--bright)}
+  .rule-desc{font-size:9.5px;color:var(--dim)}
+  .rule-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+
+  /* Compliance */
+  .comp-map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  .comp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+  .comp-card .comp-fw{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);margin-bottom:4px}
+  .comp-card .comp-name{font-size:13px;font-weight:700;color:var(--bright);margin-bottom:8px}
+  .comp-card .comp-score{font-size:20px;font-weight:900}
+  .comp-card .comp-detail{font-size:10px;color:var(--dim);margin-top:4px}
+
+  /* Section headers */
+  .sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .sh h3{font-size:15px;font-weight:800;color:var(--bright);letter-spacing:-0.01em}
+  .sh p{font-size:11px;color:var(--dim)}
+
+  .callout{background:linear-gradient(135deg,var(--pri-g),var(--cyn-g));border:1px solid var(--border-h);border-radius:10px;padding:14px 18px;margin:14px 0}
+  .callout p{font-size:11.5px;color:var(--text);line-height:1.6}
+  .callout strong{color:var(--pri-l)}
+
+  .toggle{width:32px;height:18px;border-radius:9px;cursor:pointer;position:relative;transition:all 0.2s}
+  .toggle.on{background:var(--grn)}.toggle.off{background:var(--border)}
+  .toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:2px;transition:left 0.2s}
+  .toggle.on::after{left:16px}.toggle.off::after{left:2px}
+
+  /* Tabs */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .tab{padding:8px 16px;font-size:11.5px;font-weight:600;color:var(--dim);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s}
+  .tab:hover{color:var(--text)}.tab.active{color:var(--pri-l);border-bottom-color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="mock">CUSTOMER-FACING PLATFORM CONCEPT &bull; LEAP by Develeap &bull; AI Delivery Governance</div>
+
+<!-- SIDEBAR -->
+<div class="sb">
+  <div class="sb-brand">
+    <div class="sb-logo"><div class="sb-icon">L</div><div><div class="sb-name">LEAP</div><div class="sb-tag">AI DELIVERY GOVERNANCE</div></div></div>
+    <div class="sb-org"><span class="orgname">Acme Corp</span> <span style="color:var(--dim);font-size:10px">&#9662;</span></div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-grp">
+      <div class="sb-grp-lbl">Delivery Health</div>
+      <div class="sb-item active" onclick="show('dash')"><span class="ic">&#9632;</span> Overview <span class="badge grn">Healthy</span></div>
+      <div class="sb-item" onclick="show('dora')"><span class="ic">&#9670;</span> DORA Metrics</div>
+      <div class="sb-item" onclick="show('aiimpact')"><span class="ic">&#9733;</span> AI Impact</div>
+    </div>
+    <div class="sb-grp">
+      <div class="sb-grp-lbl">Agent Governance</div>
+      <div class="sb-item" onclick="show('agents')"><span class="ic">&#9881;</span> Agent Catalog <span class="badge pri">8</span></div>
+      <div class="sb-item" onclick="show('policies')"><span class="ic">&#9740;</span> Policy Engine <span class="badge amb">3 alerts</span></div>
+      <div class="sb-item"><span class="ic">&#9783;</span> Audit Log</div>
+    </div>
+    <div class="sb-grp">
+      <div class="sb-grp-lbl">Compliance</div>
+      <div class="sb-item" onclick="show('compliance')"><span class="ic">&#9670;</span> Compliance Center</div>
+      <div class="sb-item"><span class="ic">&#9632;</span> Evidence Vault</div>
+    </div>
+    <div class="sb-grp">
+      <div class="sb-grp-lbl">Operations</div>
+      <div class="sb-item" onclick="show('verify')"><span class="ic">&#9673;</span> Verification Hub</div>
+      <div class="sb-item"><span class="ic">&#9654;</span> Cost Intelligence</div>
+      <div class="sb-item"><span class="ic">&#9733;</span> Team Insights</div>
+    </div>
+    <div class="sb-grp">
+      <div class="sb-grp-lbl">Settings</div>
+      <div class="sb-item"><span class="ic">&#9881;</span> Integrations</div>
+      <div class="sb-item"><span class="ic">&#9654;</span> Configuration</div>
+    </div>
+  </div>
+  <div class="sb-foot">
+    <div class="av">RK</div>
+    <div><div class="uname">Rachel Kim</div><div class="urole">VP Engineering &bull; Acme Corp</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <h2 id="pt">Delivery Health Overview</h2>
+    <div class="topbar-r">
+      <button class="btn btn-g">Export Report</button>
+      <button class="btn btn-g">Last 30 Days &#9662;</button>
+      <button class="btn btn-p">+ Schedule Assessment</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- DASHBOARD VIEW -->
+    <div class="view active" id="v-dash">
+      <div class="m-row">
+        <div class="mc">
+          <div class="mc-lbl">Delivery Score</div>
+          <div class="mc-val" style="color:var(--grn)">78<span style="font-size:14px;color:var(--dim)">/100</span></div>
+          <div class="mc-chg up">&#9650; +6 from last month</div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">AI Trust Index</div>
+          <div class="mc-val" style="color:var(--amb)">62<span style="font-size:14px;color:var(--dim)">%</span></div>
+          <div class="mc-chg up">&#9650; +8% (team survey)</div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">Agent Violations (30d)</div>
+          <div class="mc-val" style="color:var(--red)">3</div>
+          <div class="mc-chg dn">&#9650; +1 vs prior period</div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">Compliance Readiness</div>
+          <div class="mc-val" style="color:var(--pri-l)">71<span style="font-size:14px;color:var(--dim)">%</span></div>
+          <div class="mc-chg up">&#9650; +12% this quarter</div>
+        </div>
+        <div class="mc">
+          <div class="mc-lbl">AI Cost / Deploy</div>
+          <div class="mc-val" style="color:var(--cyn)">$4.20</div>
+          <div class="mc-chg up">&#9660; -18% optimized</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <p><strong>DORA Alert:</strong> Your deployment frequency increased 34% this month, but change failure rate rose 12%. DORA research shows AI can accelerate local productivity while reducing system-level stability. Recommendation: Review verification coverage for AI-generated changes. <a href="#" style="color:var(--pri-l)">See AI Impact Analysis &rarr;</a></p>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="sh"><h3>DORA Performance</h3><span class="chip grn">Elite</span></div>
+          <div class="dora-row">
+            <div class="dora-g">
+              <div class="label">Deploy Freq.</div>
+              <div class="value" style="color:var(--grn)">47</div>
+              <div class="sub">deploys / week</div>
+              <div class="trend" style="color:var(--grn)">&#9650; +34%</div>
+            </div>
+            <div class="dora-g">
+              <div class="label">Lead Time</div>
+              <div class="value" style="color:var(--grn)">3.2</div>
+              <div class="sub">hours</div>
+              <div class="trend" style="color:var(--grn)">&#9660; -22%</div>
+            </div>
+            <div class="dora-g">
+              <div class="label">Change Fail Rate</div>
+              <div class="value" style="color:var(--amb)">8.4%</div>
+              <div class="sub">of deploys</div>
+              <div class="trend" style="color:var(--red)">&#9650; +12% &#9888;</div>
+            </div>
+            <div class="dora-g">
+              <div class="label">MTTR</div>
+              <div class="value" style="color:var(--grn)">42</div>
+              <div class="sub">minutes</div>
+              <div class="trend" style="color:var(--grn)">&#9660; -8%</div>
+            </div>
+          </div>
+
+          <div class="sh" style="margin-top:20px"><h3>AI-Attributed Change Quality</h3></div>
+          <div class="pnl">
+            <div class="pnl-h"><div class="pnl-t">Code Origin & Quality Breakdown</div><div class="pnl-a">Full Report &rarr;</div></div>
+            <div style="padding:16px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div>
+                  <div style="font-size:10px;color:var(--dim);font-weight:600;margin-bottom:8px">CODE ORIGIN (Last 30 Days)</div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>AI-Generated</span><span style="color:var(--pri-l);font-weight:700">41%</span></div><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--pri-l)"></div></div></div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>AI-Assisted</span><span style="color:var(--cyn);font-weight:700">23%</span></div><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--cyn)"></div></div></div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>Human-Authored</span><span style="color:var(--grn);font-weight:700">36%</span></div><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--grn)"></div></div></div>
+                </div>
+                <div>
+                  <div style="font-size:10px;color:var(--dim);font-weight:600;margin-bottom:8px">DEFECT RATE BY ORIGIN</div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>AI-Generated</span><span style="color:var(--red);font-weight:700">6.2%</span></div><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--red)"></div></div></div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>AI-Assisted</span><span style="color:var(--amb);font-weight:700">3.8%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--amb)"></div></div></div>
+                  <div class="bar-wrap"><div class="bar-lbl"><span>Human-Authored</span><span style="color:var(--grn);font-weight:700">2.1%</span></div><div class="bar-track"><div class="bar-fill" style="width:21%;background:var(--grn)"></div></div></div>
+                </div>
+              </div>
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:10.5px;color:var(--amb)">
+                &#9888; AI-generated code has 3x the defect rate of human code. 48% contains security vulnerabilities (Snyk data). Verification coverage should be increased for AI-origin PRs.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="pnl">
+            <div class="pnl-h"><div class="pnl-t">Agent Activity (24h)</div></div>
+            <div>
+              <div class="act"><div class="act-dot" style="background:var(--grn)"></div><div><div class="act-txt"><strong>IaC PR Agent</strong> merged 12 Terraform changes. All passed policy gates.</div><div class="act-time">35 min ago</div></div></div>
+              <div class="act"><div class="act-dot" style="background:var(--red)"></div><div><div class="act-txt"><strong>Code Review Agent</strong> blocked PR #847 &mdash; secrets detected in env config. Escalated to @sarah.</div><div class="act-time">2h ago</div></div></div>
+              <div class="act"><div class="act-dot" style="background:var(--amb)"></div><div><div class="act-txt"><strong>Incident Triage Agent</strong> auto-classified P3 alert. Proposed runbook. Waiting human approval.</div><div class="act-time">4h ago</div></div></div>
+              <div class="act"><div class="act-dot" style="background:var(--pri)"></div><div><div class="act-txt"><strong>Doc Generator Agent</strong> updated API docs for 3 services after schema change.</div><div class="act-time">6h ago</div></div></div>
+              <div class="act"><div class="act-dot" style="background:var(--cyn)"></div><div><div class="act-txt"><strong>FinOps Agent</strong> flagged $2,400/mo savings opportunity in staging GPU allocation.</div><div class="act-time">Yesterday</div></div></div>
+            </div>
+          </div>
+
+          <div class="pnl">
+            <div class="pnl-h"><div class="pnl-t">Compliance Status</div></div>
+            <div style="padding:12px 16px">
+              <div class="bar-wrap"><div class="bar-lbl"><span>EU AI Act (Aug 2026)</span><span style="color:var(--amb);font-weight:700">71%</span></div><div class="bar-track"><div class="bar-fill" style="width:71%;background:var(--amb)"></div></div></div>
+              <div class="bar-wrap"><div class="bar-lbl"><span>NIST AI RMF</span><span style="color:var(--grn);font-weight:700">84%</span></div><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--grn)"></div></div></div>
+              <div class="bar-wrap"><div class="bar-lbl"><span>SLSA Level 2</span><span style="color:var(--grn);font-weight:700">92%</span></div><div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--grn)"></div></div></div>
+              <div class="bar-wrap"><div class="bar-lbl"><span>OWASP LLM Top 10</span><span style="color:var(--amb);font-weight:700">65%</span></div><div class="bar-track"><div class="bar-fill" style="width:65%;background:var(--amb)"></div></div></div>
+              <div style="margin-top:8px;font-size:10px;color:var(--dim)">137 days until EU AI Act enforcement deadline</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENT CATALOG VIEW -->
+    <div class="view" id="v-agents">
+      <div class="sh"><h3>Governed Agent Catalog</h3><p>AI workflow packs running in your delivery pipeline. Each agent is sandboxed, policy-gated, and audited.</p></div>
+      <div class="tabs">
+        <div class="tab active">Active (8)</div>
+        <div class="tab">Available (14)</div>
+        <div class="tab">Custom (3)</div>
+        <div class="tab">Retired (2)</div>
+      </div>
+      <div class="ag-grid">
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip grn">Running</span></div>
+          <div class="ag-icon">&#9881;</div>
+          <div class="ag-name">IaC PR Agent</div>
+          <div class="ag-desc">Proposes Terraform/Kubernetes changes. Sandboxed execution. Policy gates enforce SLSA + SSDF before merge/apply.</div>
+          <div class="ag-meta"><span class="ag-tag">Terraform</span><span class="ag-tag">K8s</span><span class="ag-tag">SLSA L2</span><span class="ag-tag">47 runs/day</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip grn">Running</span></div>
+          <div class="ag-icon">&#9670;</div>
+          <div class="ag-name">Code Review Agent</div>
+          <div class="ag-desc">Automated PR reviews for policy compliance, secret leakage, dependency risk. OWASP LLM-aligned guardrails.</div>
+          <div class="ag-meta"><span class="ag-tag">Security</span><span class="ag-tag">OWASP</span><span class="ag-tag">Secrets</span><span class="ag-tag">89 PRs/day</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip grn">Running</span></div>
+          <div class="ag-icon">&#9654;</div>
+          <div class="ag-name">Incident Triage Agent</div>
+          <div class="ag-desc">Summarizes alerts, proposes mitigations, drafts postmortems. Executes pre-approved runbooks in constrained env.</div>
+          <div class="ag-meta"><span class="ag-tag">PagerDuty</span><span class="ag-tag">Runbooks</span><span class="ag-tag">Human-in-loop</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip grn">Running</span></div>
+          <div class="ag-icon">&#9783;</div>
+          <div class="ag-name">Doc Generator Agent</div>
+          <div class="ag-desc">Auto-updates API docs, architecture diagrams, and runbooks when code changes. Cross-repo context aware.</div>
+          <div class="ag-meta"><span class="ag-tag">OpenAPI</span><span class="ag-tag">Confluence</span><span class="ag-tag">12 repos</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip amb">Learning</span></div>
+          <div class="ag-icon">&#9733;</div>
+          <div class="ag-name">FinOps Agent</div>
+          <div class="ag-desc">Reviews cloud cost implications before merge. Flags expensive AI-generated infrastructure patterns. Token cost tracking.</div>
+          <div class="ag-meta"><span class="ag-tag">AWS</span><span class="ag-tag">Cost</span><span class="ag-tag">$18K saved/mo</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip grn">Running</span></div>
+          <div class="ag-icon">&#9740;</div>
+          <div class="ag-name">Compliance Evidence Agent</div>
+          <div class="ag-desc">Automatically collects audit evidence for EU AI Act, NIST AI RMF, SLSA. Maps controls to engineering actions.</div>
+          <div class="ag-meta"><span class="ag-tag">EU AI Act</span><span class="ag-tag">NIST</span><span class="ag-tag">ISO 42001</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip cyn">Pilot</span></div>
+          <div class="ag-icon">&#9673;</div>
+          <div class="ag-name">Test Generation Agent</div>
+          <div class="ag-desc">Generates scenario-based tests for AI-authored code. Behavioral validation without reading every line. Spec-driven.</div>
+          <div class="ag-meta"><span class="ag-tag">Trycycle</span><span class="ag-tag">Behavioral</span><span class="ag-tag">Beta</span></div>
+        </div>
+        <div class="ag-card">
+          <div class="ag-status"><span class="chip cyn">Pilot</span></div>
+          <div class="ag-icon">&#9632;</div>
+          <div class="ag-name">Drift Detection Agent</div>
+          <div class="ag-desc">Monitors deployed infrastructure against declared state. Alerts on drift. Proposes remediation PRs automatically.</div>
+          <div class="ag-meta"><span class="ag-tag">IaC</span><span class="ag-tag">Drift</span><span class="ag-tag">Terraform</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLICY ENGINE VIEW -->
+    <div class="view" id="v-policies">
+      <div class="sh"><h3>Policy Engine</h3><p>Runtime enforcement rules for AI agent workflows. Stops agents before violations, not after.</p></div>
+      <div class="tabs">
+        <div class="tab active">Active Policies (18)</div>
+        <div class="tab">Alerts (3)</div>
+        <div class="tab">Policy Templates</div>
+      </div>
+      <div class="pnl" style="margin-top:4px">
+        <div class="rule">
+          <div class="rule-icon block">&#10005;</div>
+          <div><div class="rule-name">Block: Secrets in AI-Generated Code</div><div class="rule-desc">Any AI-authored PR containing detected secrets is automatically blocked and escalated. Zero tolerance.</div></div>
+          <div class="rule-r"><span class="chip red">BLOCK</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon block">&#10005;</div>
+          <div><div class="rule-name">Block: Agent Network Access Without Allowlist</div><div class="rule-desc">Agents cannot make external HTTP requests unless the endpoint is on the approved allowlist.</div></div>
+          <div class="rule-r"><span class="chip red">BLOCK</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon warn">!</div>
+          <div><div class="rule-name">Warn: AI-Generated PR Without Behavioral Test</div><div class="rule-desc">PRs with >60% AI-generated code that lack scenario-based tests trigger a review warning.</div></div>
+          <div class="rule-r"><span class="chip amb">WARN</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon block">&#10005;</div>
+          <div><div class="rule-name">Block: Agent Purpose Drift</div><div class="rule-desc">If an agent attempts actions outside its declared purpose scope, execution is halted. Kill switch engaged.</div></div>
+          <div class="rule-r"><span class="chip red">BLOCK</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon warn">!</div>
+          <div><div class="rule-name">Warn: Expensive Infrastructure Pattern</div><div class="rule-desc">AI-generated IaC that provisions GPU instances or large node pools requires human approval.</div></div>
+          <div class="rule-r"><span class="chip amb">WARN</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon allow">&#10003;</div>
+          <div><div class="rule-name">Allow: Auto-Merge for Documentation Changes</div><div class="rule-desc">Doc-only PRs from trusted agents can auto-merge after linting. No human review required.</div></div>
+          <div class="rule-r"><span class="chip grn">ALLOW</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon block">&#10005;</div>
+          <div><div class="rule-name">Block: SLSA Provenance Missing</div><div class="rule-desc">No artifact can be deployed without SLSA Level 2 provenance. Applies to all origins (human + AI).</div></div>
+          <div class="rule-r"><span class="chip red">BLOCK</span><div class="toggle on"></div></div>
+        </div>
+        <div class="rule">
+          <div class="rule-icon warn">!</div>
+          <div><div class="rule-name">Warn: High Token Cost Operation</div><div class="rule-desc">Agent workflows exceeding $50/run trigger cost review. Prevents runaway agentic loops.</div></div>
+          <div class="rule-r"><span class="chip amb">WARN</span><div class="toggle on"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE VIEW -->
+    <div class="view" id="v-compliance">
+      <div class="sh"><h3>Compliance Center</h3><p>Continuous compliance monitoring mapped to engineering controls. Evidence collected automatically.</p></div>
+      <div class="comp-map">
+        <div class="comp-card">
+          <div class="comp-fw">Regulation</div>
+          <div class="comp-name">EU AI Act</div>
+          <div class="comp-score" style="color:var(--amb)">71%</div>
+          <div class="comp-detail">42/59 controls met &bull; 137 days to deadline</div>
+          <div style="margin-top:8px">
+            <div class="bar-wrap"><div class="bar-lbl"><span>Risk Classification</span><span style="color:var(--grn)">Done</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Technical Docs</span><span style="color:var(--amb)">72%</span></div><div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--amb)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Human Oversight</span><span style="color:var(--grn)">88%</span></div><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Audit Trail</span><span style="color:var(--amb)">61%</span></div><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--amb)"></div></div></div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-fw">Framework</div>
+          <div class="comp-name">NIST AI RMF</div>
+          <div class="comp-score" style="color:var(--grn)">84%</div>
+          <div class="comp-detail">Govern + Map + Measure + Manage</div>
+          <div style="margin-top:8px">
+            <div class="bar-wrap"><div class="bar-lbl"><span>GOVERN</span><span style="color:var(--grn)">91%</span></div><div class="bar-track"><div class="bar-fill" style="width:91%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>MAP</span><span style="color:var(--grn)">87%</span></div><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>MEASURE</span><span style="color:var(--amb)">78%</span></div><div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--amb)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>MANAGE</span><span style="color:var(--amb)">79%</span></div><div class="bar-track"><div class="bar-fill" style="width:79%;background:var(--amb)"></div></div></div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-fw">Supply Chain</div>
+          <div class="comp-name">SLSA / SSDF</div>
+          <div class="comp-score" style="color:var(--grn)">92%</div>
+          <div class="comp-detail">Level 2 achieved &bull; Level 3 in progress</div>
+          <div style="margin-top:8px">
+            <div class="bar-wrap"><div class="bar-lbl"><span>Provenance</span><span style="color:var(--grn)">100%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Build Integrity</span><span style="color:var(--grn)">95%</span></div><div class="bar-track"><div class="bar-fill" style="width:95%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Source Verification</span><span style="color:var(--amb)">80%</span></div><div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--amb)"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pnl">
+        <div class="pnl-h"><div class="pnl-t">OWASP LLM Top 10 Coverage</div><div class="pnl-a">View All Controls &rarr;</div></div>
+        <table>
+          <thead><tr><th>Risk</th><th>Control</th><th>Status</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LLM01: Prompt Injection</strong></td><td>Input validation + sandboxed execution</td><td><span class="chip grn">Mitigated</span></td><td>Lakera integration active</td></tr>
+            <tr><td><strong>LLM02: Insecure Output</strong></td><td>Output scanning + policy gates</td><td><span class="chip grn">Mitigated</span></td><td>Code review agent enforced</td></tr>
+            <tr><td><strong>LLM03: Training Data Poison</strong></td><td>Model access control + provenance</td><td><span class="chip amb">Partial</span></td><td>Using vendor models only</td></tr>
+            <tr><td><strong>LLM06: Sensitive Info Disclosure</strong></td><td>Secrets scanning + data boundary</td><td><span class="chip grn">Mitigated</span></td><td>Policy engine enforced</td></tr>
+            <tr><td><strong>LLM08: Excessive Agency</strong></td><td>Purpose binding + kill switches</td><td><span class="chip grn">Mitigated</span></td><td>All agents scoped</td></tr>
+            <tr><td><strong>LLM09: Overreliance</strong></td><td>AI trust metrics + verification req.</td><td><span class="chip amb">Monitoring</span></td><td>AI Trust Index: 62%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VERIFICATION HUB VIEW -->
+    <div class="view" id="v-verify">
+      <div class="sh"><h3>Verification Hub</h3><p>The bottleneck isn't writing code — it's trusting it. Track verification coverage, quality signals, and trust metrics.</p></div>
+      <div class="callout">
+        <p><strong>Why this matters:</strong> DORA 2024 found that AI adoption correlates with decreased delivery stability (-7.2%). The root cause: verification doesn't scale with AI-accelerated code generation. 96% of developers don't fully trust AI code, yet only 48% always verify before commit.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+        <div class="pnl">
+          <div class="pnl-h"><div class="pnl-t">Verification Coverage</div></div>
+          <div style="padding:16px">
+            <div class="bar-wrap"><div class="bar-lbl"><span>AI-Generated PRs with behavioral tests</span><span style="color:var(--amb);font-weight:700">64%</span></div><div class="bar-track"><div class="bar-fill" style="width:64%;background:var(--amb)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>AI PRs with security scan</span><span style="color:var(--grn);font-weight:700">91%</span></div><div class="bar-track"><div class="bar-fill" style="width:91%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>AI PRs with human review</span><span style="color:var(--amb);font-weight:700">73%</span></div><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--amb)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>Deferred defects traced to AI code</span><span style="color:var(--red);font-weight:700">38%</span></div><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--red)"></div></div></div>
+            <div style="margin-top:10px;font-size:10px;color:var(--dim)">Target: 90% behavioral test coverage for AI-generated PRs by Q3</div>
+          </div>
+        </div>
+        <div class="pnl">
+          <div class="pnl-h"><div class="pnl-t">AI Trust Survey (Team Pulse)</div></div>
+          <div style="padding:16px">
+            <div style="text-align:center;margin-bottom:12px">
+              <div style="font-size:36px;font-weight:900;color:var(--amb)">62%</div>
+              <div style="font-size:10px;color:var(--dim);font-weight:600">AI Trust Index (up from 54% last month)</div>
+            </div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>"I trust AI code for correctness"</span><span>48%</span></div><div class="bar-track"><div class="bar-fill" style="width:48%;background:var(--amb)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>"I always verify before commit"</span><span>73%</span></div><div class="bar-track"><div class="bar-fill" style="width:73%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>"AI makes me more productive"</span><span>84%</span></div><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--grn)"></div></div></div>
+            <div class="bar-wrap"><div class="bar-lbl"><span>"I understand what AI generates"</span><span>56%</span></div><div class="bar-track"><div class="bar-fill" style="width:56%;background:var(--amb)"></div></div></div>
+            <div style="margin-top:10px;font-size:10px;color:var(--dim)">Based on bi-weekly pulse survey (42 respondents)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DORA DEEP VIEW -->
+    <div class="view" id="v-dora">
+      <div class="sh"><h3>DORA Metrics Deep Dive</h3><p>Four key metrics + AI attribution layer. Powered by DORA's research framework.</p></div>
+      <p style="font-size:11.5px;color:var(--dim);margin-bottom:14px">LEAP separates DORA metrics by code origin to answer: "Is AI actually improving our delivery system, or just making individuals faster?"</p>
+      <div class="pnl">
+        <div class="pnl-h"><div class="pnl-t">DORA by Code Origin (Last 90 Days)</div></div>
+        <table>
+          <thead><tr><th>Metric</th><th>Overall</th><th>AI-Generated</th><th>AI-Assisted</th><th>Human</th><th>Delta</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Deploy Frequency</strong></td><td>47/week</td><td style="color:var(--grn)">22/week</td><td>12/week</td><td>13/week</td><td style="color:var(--grn)">AI drives 47% of deploys</td></tr>
+            <tr><td><strong>Lead Time</strong></td><td>3.2 hrs</td><td style="color:var(--grn)">1.8 hrs</td><td>3.1 hrs</td><td>5.6 hrs</td><td style="color:var(--grn)">AI 3x faster lead time</td></tr>
+            <tr><td><strong>Change Fail Rate</strong></td><td>8.4%</td><td style="color:var(--red)">12.1%</td><td style="color:var(--amb)">7.3%</td><td style="color:var(--grn)">4.2%</td><td style="color:var(--red)">AI code fails 3x more</td></tr>
+            <tr><td><strong>MTTR</strong></td><td>42 min</td><td>38 min</td><td>45 min</td><td>44 min</td><td style="color:var(--dim)">Comparable</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <p><strong>Insight:</strong> AI dramatically improves deploy frequency and lead time, but at the cost of higher change failure rate. This matches DORA 2024's finding that AI improves local outcomes while potentially degrading system stability. The solution isn't less AI — it's better verification and governance. That's what LEAP's Policy Engine and Verification Hub are for.</p>
+      </div>
+    </div>
+
+    <!-- AI IMPACT VIEW -->
+    <div class="view" id="v-aiimpact">
+      <div class="sh"><h3>AI Impact Analysis</h3><p>Measuring whether AI is actually helping your delivery system &mdash; not just making keyboards faster.</p></div>
+      <div class="m-row" style="grid-template-columns:repeat(4,1fr)">
+        <div class="mc"><div class="mc-lbl">AI Code Share</div><div class="mc-val" style="color:var(--pri-l)">41%</div><div class="mc-chg up">&#9650; from 28% (90d ago)</div></div>
+        <div class="mc"><div class="mc-lbl">Perceived Speedup</div><div class="mc-val" style="color:var(--grn)">+84%</div><div class="mc-chg flat">Dev self-report</div></div>
+        <div class="mc"><div class="mc-lbl">Measured Speedup</div><div class="mc-val" style="color:var(--amb)">+12%</div><div class="mc-chg flat">DORA-adjusted throughput</div></div>
+        <div class="mc"><div class="mc-lbl">Perception Gap</div><div class="mc-val" style="color:var(--red)">72pts</div><div class="mc-chg dn">Belief vs. reality</div></div>
+      </div>
+      <div class="callout">
+        <p><strong>The Productivity Paradox:</strong> METR research found developers using AI take 19% longer on tasks while believing they're 20% faster. Your org shows a similar gap: 84% perceived speedup vs. 12% measured. This isn't a failure &mdash; it's a calibration opportunity. LEAP tracks both to help you close the gap with better workflows, not more tools.</p>
+      </div>
+      <div class="pnl" style="margin-top:14px">
+        <div class="pnl-h"><div class="pnl-t">AI ROI by Workflow</div><div class="pnl-a">Configure Tracking &rarr;</div></div>
+        <table>
+          <thead><tr><th>Workflow</th><th>Token Cost/Mo</th><th>Time Saved/Mo</th><th>Defects Introduced</th><th>Net ROI</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Code Review Agent</strong></td><td>$1,200</td><td>120 hrs</td><td>2</td><td style="color:var(--grn);font-weight:700">+$18,800</td></tr>
+            <tr><td><strong>IaC PR Agent</strong></td><td>$800</td><td>80 hrs</td><td>0</td><td style="color:var(--grn);font-weight:700">+$11,200</td></tr>
+            <tr><td><strong>Incident Triage Agent</strong></td><td>$400</td><td>40 hrs</td><td>0</td><td style="color:var(--grn);font-weight:700">+$5,600</td></tr>
+            <tr><td><strong>AI-Assisted Coding (devs)</strong></td><td>$3,200</td><td>200 hrs (est.)</td><td>14</td><td style="color:var(--amb);font-weight:700">+$8,400 (adjusted)</td></tr>
+            <tr><td><strong>Doc Generator Agent</strong></td><td>$200</td><td>30 hrs</td><td>0</td><td style="color:var(--grn);font-weight:700">+$4,300</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(n=>n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const titles={dash:'Delivery Health Overview',dora:'DORA Metrics Deep Dive',aiimpact:'AI Impact Analysis',agents:'Governed Agent Catalog',policies:'Policy Engine',compliance:'Compliance Center',verify:'Verification Hub'};
+  document.getElementById('pt').textContent=titles[id]||'LEAP';
+}
+</script>
+</body>
+</html>

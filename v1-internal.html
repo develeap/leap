@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Develeap LEAP Platform</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0c0c14;
+    --sidebar: #10101c;
+    --card: #14142a;
+    --card-hover: #1a1a36;
+    --border: #1e1e3a;
+    --text: #c8c8e0;
+    --text-dim: #6b6b8d;
+    --text-bright: #f0f0ff;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --accent-glow: rgba(99,102,241,0.12);
+    --green: #10b981;
+    --green-bg: rgba(16,185,129,0.1);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+    --purple: #a855f7;
+    --purple-bg: rgba(168,85,247,0.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 260px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+  .sidebar-brand {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    display: flex; align-items:center; justify-content:center;
+    font-weight: 900; color: white; font-size: 0.9rem;
+  }
+  .brand-text {
+    font-weight: 800; font-size: 1rem; color: var(--text-bright);
+    letter-spacing: -0.02em;
+  }
+  .brand-sub { font-size: 0.65rem; color: var(--text-dim); font-weight: 500; letter-spacing: 0.04em; }
+
+  .sidebar-nav { flex: 1; padding: 1rem 0.75rem; overflow-y: auto; }
+  .nav-group { margin-bottom: 1.5rem; }
+  .nav-group-label {
+    font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--text-dim); padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 0.65rem;
+    padding: 0.55rem 0.75rem; border-radius: 8px;
+    font-size: 0.82rem; color: var(--text-dim); cursor: pointer;
+    transition: all 0.15s; font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover { background: var(--card); color: var(--text); }
+  .nav-item.active { background: var(--accent-glow); color: var(--accent-light); font-weight: 600; }
+  .nav-item .icon { width: 18px; text-align: center; font-size: 0.9rem; }
+  .nav-item .badge-count {
+    margin-left: auto; background: var(--accent-glow);
+    color: var(--accent-light); font-size: 0.65rem; font-weight: 700;
+    padding: 0.1rem 0.45rem; border-radius: 10px;
+  }
+
+  .sidebar-footer {
+    padding: 1rem 1.25rem; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    display: flex; align-items:center; justify-content:center;
+    font-size: 0.7rem; font-weight: 700; color: white;
+  }
+  .user-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .user-role { font-size: 0.65rem; color: var(--text-dim); }
+
+  /* Main */
+  .main {
+    flex: 1; display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Top Bar */
+  .topbar {
+    height: 56px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; flex-shrink: 0;
+  }
+  .topbar-left {
+    display: flex; align-items:center; gap: 1rem;
+  }
+  .topbar h2 {
+    font-size: 1.05rem; font-weight: 700; color: var(--text-bright);
+    letter-spacing: -0.01em;
+  }
+  .topbar-right { display: flex; gap: 0.75rem; }
+  .btn {
+    padding: 0.4rem 1rem; border-radius: 7px; font-size: 0.78rem;
+    font-weight: 600; cursor: pointer; border: none; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-ghost { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--card); color: var(--text); }
+
+  /* Content Area */
+  .content {
+    flex: 1; overflow-y: auto; padding: 2rem;
+  }
+
+  /* Dashboard Grid */
+  .dash-top {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-bottom: 2rem;
+  }
+  .metric-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .metric-label {
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 0.5rem;
+  }
+  .metric-value {
+    font-size: 2rem; font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .metric-value.green { color: var(--green); }
+  .metric-value.amber { color: var(--amber); }
+  .metric-value.accent { color: var(--accent-light); }
+  .metric-value.cyan { color: var(--cyan); }
+  .metric-change {
+    margin-top: 0.5rem; font-size: 0.72rem; font-weight: 600;
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .metric-change.up { color: var(--green); }
+  .metric-change.down { color: var(--red); }
+
+  /* Two Column Layout */
+  .dash-cols {
+    display: grid; grid-template-columns: 1fr 380px;
+    gap: 1.5rem;
+  }
+
+  /* Customer Table */
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .panel-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .panel-title {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-bright);
+  }
+  .panel-action {
+    font-size: 0.72rem; color: var(--accent-light); cursor: pointer;
+    font-weight: 600;
+  }
+  .panel-body { padding: 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 0.7rem 1.25rem; font-size: 0.78rem; }
+  th {
+    color: var(--text-dim); font-weight: 600; font-size: 0.68rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+    background: rgba(20,20,42,0.5);
+  }
+  td { border-bottom: 1px solid rgba(30,30,58,0.5); color: var(--text); }
+  tr:hover td { background: rgba(99,102,241,0.03); }
+
+  .level-bar {
+    display: flex; gap: 3px; align-items: center;
+  }
+  .level-dot {
+    width: 16px; height: 6px; border-radius: 3px;
+    background: var(--border);
+  }
+  .level-dot.filled { background: var(--accent-light); }
+  .level-dot.filled.green { background: var(--green); }
+  .level-dot.filled.amber { background: var(--amber); }
+
+  .status-chip {
+    display: inline-block; padding: 0.15rem 0.55rem; border-radius: 4px;
+    font-size: 0.68rem; font-weight: 600;
+  }
+  .status-chip.active { background: var(--green-bg); color: var(--green); }
+  .status-chip.pipeline { background: var(--amber-bg); color: var(--amber); }
+  .status-chip.prospect { background: var(--cyan-bg); color: var(--cyan); }
+  .status-chip.assessment { background: var(--purple-bg); color: var(--purple); }
+
+  /* Right Panel - Activity & Offers */
+  .activity-item {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(30,30,58,0.5);
+    display: flex; gap: 0.75rem;
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .activity-dot.green { background: var(--green); }
+  .activity-dot.amber { background: var(--amber); }
+  .activity-dot.accent { background: var(--accent); }
+  .activity-dot.cyan { background: var(--cyan); }
+  .activity-text {
+    font-size: 0.78rem; color: var(--text); line-height: 1.5;
+  }
+  .activity-text strong { color: var(--text-bright); }
+  .activity-time { font-size: 0.68rem; color: var(--text-dim); margin-top: 0.2rem; }
+
+  /* Readiness Radar */
+  .radar-section { margin-top: 1.5rem; }
+  .radar-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.5rem 0;
+  }
+  .radar-label {
+    width: 120px; font-size: 0.75rem; color: var(--text-dim);
+    font-weight: 500; flex-shrink: 0;
+  }
+  .radar-track {
+    flex: 1; height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .radar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.5s;
+  }
+  .radar-fill.high { background: var(--green); }
+  .radar-fill.mid { background: var(--amber); }
+  .radar-fill.low { background: var(--red); }
+  .radar-score {
+    width: 30px; text-align: right;
+    font-size: 0.72rem; font-weight: 700; color: var(--text);
+  }
+
+  /* Offer Cards in sidebar panel */
+  .offer-mini {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(30,30,58,0.5);
+  }
+  .offer-mini:last-child { border-bottom: none; }
+  .offer-mini-title {
+    font-size: 0.8rem; font-weight: 700; color: var(--text-bright);
+    margin-bottom: 0.2rem;
+  }
+  .offer-mini-desc {
+    font-size: 0.72rem; color: var(--text-dim); line-height: 1.5;
+  }
+  .offer-mini-price {
+    font-size: 0.7rem; color: var(--amber); font-weight: 700; margin-top: 0.3rem;
+  }
+
+  /* Factory View */
+  .factory-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .factory-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .factory-card::before {
+    content:''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .factory-card.running::before { background: var(--green); }
+  .factory-card.idle::before { background: var(--text-dim); }
+  .factory-card.building::before { background: var(--amber); animation: pulse-bar 1.5s infinite; }
+  @keyframes pulse-bar { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  .factory-icon {
+    font-size: 2rem; margin-bottom: 0.5rem;
+  }
+  .factory-name {
+    font-size: 0.85rem; font-weight: 700; color: var(--text-bright);
+    margin-bottom: 0.2rem;
+  }
+  .factory-status {
+    font-size: 0.7rem; font-weight: 600;
+  }
+  .factory-status.running { color: var(--green); }
+  .factory-status.idle { color: var(--text-dim); }
+  .factory-status.building { color: var(--amber); }
+  .factory-detail {
+    font-size: 0.68rem; color: var(--text-dim); margin-top: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Tab Navigation */
+  .view-tabs {
+    display: flex; gap: 0; margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .view-tab {
+    padding: 0.6rem 1.2rem; font-size: 0.8rem; font-weight: 600;
+    color: var(--text-dim); cursor: pointer;
+    border-bottom: 2px solid transparent; transition: all 0.2s;
+  }
+  .view-tab:hover { color: var(--text); }
+  .view-tab.active { color: var(--accent-light); border-bottom-color: var(--accent); }
+  .view-content { display: none; }
+  .view-content.active { display: block; }
+
+  /* Methodology page */
+  .method-flow {
+    display: flex; align-items: stretch; gap: 0;
+    margin: 1.5rem 0;
+  }
+  .method-step {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    padding: 1.25rem; position: relative;
+    display: flex; flex-direction: column; align-items:center; text-align:center;
+  }
+  .method-step:first-child { border-radius: 12px 0 0 12px; }
+  .method-step:last-child { border-radius: 0 12px 12px 0; }
+  .method-step + .method-step { border-left: none; }
+  .method-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-glow); color: var(--accent-light);
+    display: flex; align-items:center; justify-content:center;
+    font-size: 0.75rem; font-weight: 800; margin-bottom: 0.5rem;
+  }
+  .method-title {
+    font-size: 0.82rem; font-weight: 700; color: var(--text-bright);
+    margin-bottom: 0.25rem;
+  }
+  .method-desc {
+    font-size: 0.7rem; color: var(--text-dim); line-height: 1.5;
+  }
+  .method-arrow {
+    position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+    z-index: 2; color: var(--accent-light); font-size: 1.2rem;
+  }
+
+  /* Playbook items */
+  .playbook-list { padding: 1rem 1.25rem; }
+  .playbook-item {
+    display: flex; align-items:center; gap: 0.75rem;
+    padding: 0.6rem 0; border-bottom: 1px solid rgba(30,30,58,0.3);
+  }
+  .playbook-item:last-child { border-bottom: none; }
+  .pb-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items:center; justify-content:center;
+    font-size: 0.85rem; flex-shrink: 0;
+  }
+  .pb-icon.purple { background: var(--purple-bg); }
+  .pb-icon.green { background: var(--green-bg); }
+  .pb-icon.amber { background: var(--amber-bg); }
+  .pb-icon.cyan { background: var(--cyan-bg); }
+  .pb-name { font-size: 0.8rem; font-weight: 600; color: var(--text-bright); }
+  .pb-desc { font-size: 0.68rem; color: var(--text-dim); }
+
+  /* MOCK LABEL */
+  .mock-banner {
+    background: linear-gradient(90deg, var(--accent), var(--cyan));
+    text-align: center; padding: 0.4rem;
+    font-size: 0.7rem; font-weight: 700; color: white;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-banner">PLATFORM CONCEPT MOCK &bull; DEVELEAP LEAP &bull; NOT A LIVE PRODUCT</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">L</div>
+    <div>
+      <div class="brand-text">LEAP</div>
+      <div class="brand-sub">by Develeap</div>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-label">Overview</div>
+      <div class="nav-item active" onclick="showView('dashboard')">
+        <span class="icon">&#9632;</span> Dashboard
+      </div>
+      <div class="nav-item" onclick="showView('customers')">
+        <span class="icon">&#9673;</span> Customers
+        <span class="badge-count">12</span>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Transformation</div>
+      <div class="nav-item" onclick="showView('assessment')">
+        <span class="icon">&#9670;</span> AI Readiness
+        <span class="badge-count">3</span>
+      </div>
+      <div class="nav-item" onclick="showView('methodology')">
+        <span class="icon">&#9654;</span> Methodology
+      </div>
+      <div class="nav-item" onclick="showView('playbooks')">
+        <span class="icon">&#9783;</span> Playbooks
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Factory</div>
+      <div class="nav-item" onclick="showView('factory')">
+        <span class="icon">&#9881;</span> Dark Factory
+        <span class="badge-count" style="background:var(--green-bg);color:var(--green);">Live</span>
+      </div>
+      <div class="nav-item">
+        <span class="icon">&#9733;</span> Agent Registry
+      </div>
+      <div class="nav-item">
+        <span class="icon">&#9740;</span> Governance
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Enablement</div>
+      <div class="nav-item">
+        <span class="icon">&#9733;</span> ABC Academy
+      </div>
+      <div class="nav-item">
+        <span class="icon">&#9881;</span> Training Tracks
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label">Settings</div>
+      <div class="nav-item">
+        <span class="icon">&#9881;</span> Configuration
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="avatar">OS</div>
+    <div>
+      <div class="user-name">Omri Spector</div>
+      <div class="user-role">Admin &bull; Develeap</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="page-title">Dashboard</h2>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost">Export</button>
+      <button class="btn btn-primary">+ New Assessment</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD VIEW -->
+    <div class="view-content active" id="view-dashboard">
+      <div class="dash-top">
+        <div class="metric-card">
+          <div class="metric-label">Active Transformations</div>
+          <div class="metric-value accent">7</div>
+          <div class="metric-change up">+3 this quarter</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Monthly Recurring Revenue</div>
+          <div class="metric-value green">$285K</div>
+          <div class="metric-change up">+42% vs. last quarter</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg. Customer AI Level</div>
+          <div class="metric-value amber">2.4</div>
+          <div class="metric-change up">+0.8 since onboarding</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Factory Agents Active</div>
+          <div class="metric-value cyan">23</div>
+          <div class="metric-change up">12 customer environments</div>
+        </div>
+      </div>
+
+      <div class="dash-cols">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Customer Portfolio</div>
+            <div class="panel-action">View All &rarr;</div>
+          </div>
+          <div class="panel-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>AI Level</th>
+                  <th>Engagement</th>
+                  <th>Status</th>
+                  <th>MRR</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Celebrate</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled amber"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Transformation + Factory</td>
+                  <td><span class="status-chip active">Active</span></td>
+                  <td>$45K</td>
+                </tr>
+                <tr>
+                  <td><strong>Bank Leumi</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled amber"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Assessment + Governance</td>
+                  <td><span class="status-chip assessment">Assessment</span></td>
+                  <td>$30K</td>
+                </tr>
+                <tr>
+                  <td><strong>Novocures</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Assessment + Roadmap</td>
+                  <td><span class="status-chip assessment">Assessment</span></td>
+                  <td>$15K</td>
+                </tr>
+                <tr>
+                  <td><strong>Philips (IL)</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled amber"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Full Transformation</td>
+                  <td><span class="status-chip active">Active</span></td>
+                  <td>$80K</td>
+                </tr>
+                <tr>
+                  <td><strong>Monday.com</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled amber"></div>
+                    </div>
+                  </td>
+                  <td>Dark Factory + Retainer</td>
+                  <td><span class="status-chip active">Active</span></td>
+                  <td>$60K</td>
+                </tr>
+                <tr>
+                  <td><strong>Fiverr</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot filled amber"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Enablement + Training</td>
+                  <td><span class="status-chip pipeline">Pipeline</span></td>
+                  <td>--</td>
+                </tr>
+                <tr>
+                  <td><strong>Matrix</strong></td>
+                  <td>
+                    <div class="level-bar">
+                      <div class="level-dot filled green"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                      <div class="level-dot"></div>
+                    </div>
+                  </td>
+                  <td>Assessment</td>
+                  <td><span class="status-chip prospect">Prospect</span></td>
+                  <td>--</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Recent Activity</div>
+            </div>
+            <div class="panel-body">
+              <div class="activity-item">
+                <div class="activity-dot green"></div>
+                <div>
+                  <div class="activity-text"><strong>Celebrate</strong> completed Phase 1 of CI/CD transformation. 3 teams now running agentic pipelines.</div>
+                  <div class="activity-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot amber"></div>
+                <div>
+                  <div class="activity-text"><strong>Bank Leumi</strong> AI Readiness Assessment kicked off. Gilad leading architecture review.</div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot accent"></div>
+                <div>
+                  <div class="activity-text"><strong>Novocures</strong> gap analysis completed. Roadmap presentation scheduled for next Tuesday.</div>
+                  <div class="activity-time">2 days ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot cyan"></div>
+                <div>
+                  <div class="activity-text">Dark Factory agent <strong>"code-reviewer-v3"</strong> deployed to Philips staging environment.</div>
+                  <div class="activity-time">3 days ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Quick Offers</div>
+            </div>
+            <div class="panel-body">
+              <div class="offer-mini">
+                <div class="offer-mini-title">AI Readiness Assessment</div>
+                <div class="offer-mini-desc">2-4 week scored evaluation across 5 dimensions</div>
+                <div class="offer-mini-price">$30K - $80K fixed</div>
+              </div>
+              <div class="offer-mini">
+                <div class="offer-mini-title">Dark Factory Launch</div>
+                <div class="offer-mini-desc">Pilot team setup with Trycycle + container security</div>
+                <div class="offer-mini-price">$150K - $400K milestone</div>
+              </div>
+              <div class="offer-mini">
+                <div class="offer-mini-title">Agenteer Enablement</div>
+                <div class="offer-mini-desc">8-week cohort training based on ABC curriculum</div>
+                <div class="offer-mini-price">$5K - $15K per seat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASSESSMENT VIEW -->
+    <div class="view-content" id="view-assessment">
+      <h3 style="font-size:1.1rem; font-weight:800; color:var(--text-bright); margin-bottom:0.5rem;">AI Engineering Readiness Assessment</h3>
+      <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:1.5rem;">Scored evaluation across 5 dimensions. Generates transformation roadmap.</p>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <strong style="color:var(--text-bright);font-size:0.95rem;">Celebrate &mdash; Assessment Results</strong>
+          <span class="status-chip active">Completed</span>
+        </div>
+        <div class="radar-section">
+          <div class="radar-item">
+            <div class="radar-label">Team Capability</div>
+            <div class="radar-track"><div class="radar-fill mid" style="width:55%"></div></div>
+            <div class="radar-score">5.5</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-label">Process Maturity</div>
+            <div class="radar-track"><div class="radar-fill mid" style="width:42%"></div></div>
+            <div class="radar-score">4.2</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-label">Tooling Landscape</div>
+            <div class="radar-track"><div class="radar-fill high" style="width:68%"></div></div>
+            <div class="radar-score">6.8</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-label">Governance</div>
+            <div class="radar-track"><div class="radar-fill low" style="width:25%"></div></div>
+            <div class="radar-score">2.5</div>
+          </div>
+          <div class="radar-item">
+            <div class="radar-label">Culture & Org</div>
+            <div class="radar-track"><div class="radar-fill mid" style="width:60%"></div></div>
+            <div class="radar-score">6.0</div>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span style="font-size:0.72rem;color:var(--text-dim);font-weight:600;">OVERALL AI MATURITY LEVEL</span>
+            <div style="font-size:1.8rem;font-weight:900;color:var(--amber);">Level 2.4</div>
+          </div>
+          <div>
+            <span style="font-size:0.72rem;color:var(--text-dim);font-weight:600;">RECOMMENDED TARGET</span>
+            <div style="font-size:1.8rem;font-weight:900;color:var(--green);">Level 3.5</div>
+          </div>
+          <div>
+            <span style="font-size:0.72rem;color:var(--text-dim);font-weight:600;">ESTIMATED TIMELINE</span>
+            <div style="font-size:1.8rem;font-weight:900;color:var(--accent-light);">6 mo</div>
+          </div>
+          <button class="btn btn-primary">Generate Roadmap</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Active Assessments</div>
+          <div class="panel-action">+ New Assessment</div>
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Started</th><th>Lead</th><th>Phase</th><th>Score</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Celebrate</strong></td><td>Feb 12</td><td>Omri S.</td><td><span class="status-chip active">Complete</span></td><td>2.4 / 5</td></tr>
+              <tr><td><strong>Bank Leumi</strong></td><td>Mar 10</td><td>Gilad N.</td><td><span class="status-chip pipeline">In Progress</span></td><td>--</td></tr>
+              <tr><td><strong>Novocures</strong></td><td>Mar 5</td><td>Omri S.</td><td><span class="status-chip active">Complete</span></td><td>2.1 / 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHODOLOGY VIEW -->
+    <div class="view-content" id="view-methodology">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-bright);margin-bottom:0.5rem;">LEAP Transformation Methodology</h3>
+      <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1rem;">The Develeap 5-phase approach to AI-native engineering transformation.</p>
+
+      <div class="method-flow">
+        <div class="method-step">
+          <div class="method-num">1</div>
+          <div class="method-title">Assess</div>
+          <div class="method-desc">AI Readiness Assessment. Score teams across 5 dimensions. Identify gaps & quick wins.</div>
+          <div class="method-arrow">&rarr;</div>
+        </div>
+        <div class="method-step">
+          <div class="method-num">2</div>
+          <div class="method-title">Architect</div>
+          <div class="method-desc">Design transformation roadmap. Define target state. Select pilot teams & use cases.</div>
+          <div class="method-arrow">&rarr;</div>
+        </div>
+        <div class="method-step">
+          <div class="method-num">3</div>
+          <div class="method-title">Implement</div>
+          <div class="method-desc">Dark Factory setup. Agentic CI/CD. Container security. Behavioral specs. First pilot.</div>
+          <div class="method-arrow">&rarr;</div>
+        </div>
+        <div class="method-step">
+          <div class="method-num">4</div>
+          <div class="method-title">Enable</div>
+          <div class="method-desc">Train customer teams via ABC. Transfer knowledge. Build internal champions.</div>
+          <div class="method-arrow">&rarr;</div>
+        </div>
+        <div class="method-step">
+          <div class="method-num">5</div>
+          <div class="method-title">Evolve</div>
+          <div class="method-desc">Ongoing retainer. Governance audits. Methodology updates. Scale to more teams.</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Dan Shapiro's 5 Levels (Reference)</div></div>
+          <div class="panel-body" style="padding:1rem 1.25rem;">
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid rgba(30,30,58,0.3);">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--text-dim);">0</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Spicy Autocomplete</div><div style="font-size:0.68rem;color:var(--text-dim);">Copy-paste from ChatGPT. Minimal value.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid rgba(30,30,58,0.3);">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--red-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--red);">1</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Coding Intern</div><div style="font-size:0.68rem;color:var(--text-dim);">AI writes boilerplate. Full human review.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid rgba(30,30,58,0.3);">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--amber);">2</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Junior Developer</div><div style="font-size:0.68rem;color:var(--text-dim);">Pair programming with AI. Human reviews everything.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid rgba(30,30,58,0.3);">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--green);">3</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Developer</div><div style="font-size:0.68rem;color:var(--text-dim);">Most code is AI-generated. Human = code reviewer.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid rgba(30,30,58,0.3);">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--accent-light);">4</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Engineering Team</div><div style="font-size:0.68rem;color:var(--text-dim);">Agents do the work. Humans do specs & plans.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--cyan-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;color:var(--cyan);">5</div>
+              <div><div style="font-size:0.8rem;font-weight:600;color:var(--text);">Dark Factory</div><div style="font-size:0.68rem;color:var(--text-dim);">Fully autonomous. Lights-off delivery.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Transformation Deliverables</div></div>
+          <div class="playbook-list">
+            <div class="playbook-item">
+              <div class="pb-icon purple">&#9670;</div>
+              <div>
+                <div class="pb-name">AI Readiness Scorecard</div>
+                <div class="pb-desc">5-dimension assessment with scoring rubric</div>
+              </div>
+            </div>
+            <div class="playbook-item">
+              <div class="pb-icon green">&#9632;</div>
+              <div>
+                <div class="pb-name">Transformation Roadmap</div>
+                <div class="pb-desc">Phased plan with milestones and KPIs</div>
+              </div>
+            </div>
+            <div class="playbook-item">
+              <div class="pb-icon amber">&#9881;</div>
+              <div>
+                <div class="pb-name">Dark Factory Blueprint</div>
+                <div class="pb-desc">Agent architecture, container security, Trycycle config</div>
+              </div>
+            </div>
+            <div class="playbook-item">
+              <div class="pb-icon cyan">&#9733;</div>
+              <div>
+                <div class="pb-name">Governance Framework</div>
+                <div class="pb-desc">Agent policies, kill switches, EU AI Act compliance</div>
+              </div>
+            </div>
+            <div class="playbook-item">
+              <div class="pb-icon purple">&#9783;</div>
+              <div>
+                <div class="pb-name">Enablement Curriculum</div>
+                <div class="pb-desc">ABC-based training plan for customer teams</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACTORY VIEW -->
+    <div class="view-content" id="view-factory">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-bright);margin-bottom:0.5rem;">Dark Factory Control Panel</h3>
+      <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem;">Monitor and manage agentic software delivery environments across customer engagements.</p>
+
+      <div class="factory-grid">
+        <div class="factory-card running">
+          <div class="factory-icon">&#9881;</div>
+          <div class="factory-name">Celebrate - CI/CD Agent</div>
+          <div class="factory-status running">&#9679; Running</div>
+          <div class="factory-detail">
+            Trycycle v2.1<br>
+            3 agents active<br>
+            Last deploy: 14 min ago<br>
+            47 PRs merged (this week)
+          </div>
+        </div>
+        <div class="factory-card building">
+          <div class="factory-icon">&#9654;</div>
+          <div class="factory-name">Philips - Code Review Agent</div>
+          <div class="factory-status building">&#9679; Building</div>
+          <div class="factory-detail">
+            Trycycle v2.1<br>
+            Review cycle: round 4/8<br>
+            Behavioral specs: 23<br>
+            Container: secure-v3
+          </div>
+        </div>
+        <div class="factory-card running">
+          <div class="factory-icon">&#9740;</div>
+          <div class="factory-name">Monday - Test Agent</div>
+          <div class="factory-status running">&#9679; Running</div>
+          <div class="factory-detail">
+            Trycycle v2.0<br>
+            2 agents active<br>
+            Coverage: 94.2%<br>
+            0 incidents (30d)
+          </div>
+        </div>
+        <div class="factory-card idle">
+          <div class="factory-icon">&#9632;</div>
+          <div class="factory-name">Internal - PO Tracker</div>
+          <div class="factory-status idle">&#9679; Idle</div>
+          <div class="factory-detail">
+            Trycycle v2.1<br>
+            Last run: 2 days ago<br>
+            2 releases shipped<br>
+            Demo-ready
+          </div>
+        </div>
+        <div class="factory-card running">
+          <div class="factory-icon">&#9733;</div>
+          <div class="factory-name">Internal - PlaySafe</div>
+          <div class="factory-status running">&#9679; Running</div>
+          <div class="factory-detail">
+            Trycycle v2.1<br>
+            Security scanning<br>
+            12 customers scanned<br>
+            Report gen: auto
+          </div>
+        </div>
+        <div class="factory-card idle">
+          <div class="factory-icon">&#9673;</div>
+          <div class="factory-name">Bank Leumi - Staging</div>
+          <div class="factory-status idle">&#9679; Provisioning</div>
+          <div class="factory-detail">
+            Pending assessment<br>
+            Container: air-gapped<br>
+            Compliance: SOC2 + ISO<br>
+            ETA: next week
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Agent Governance Overview</div>
+            <div class="panel-action">Full Report &rarr;</div>
+          </div>
+          <div class="panel-body">
+            <table>
+              <thead>
+                <tr><th>Metric</th><th>Status</th><th>Details</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Purpose Binding</strong></td>
+                  <td><span class="status-chip active">Enforced</span></td>
+                  <td>All agents scoped to declared purpose. No drift detected.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kill Switch</strong></td>
+                  <td><span class="status-chip active">Active</span></td>
+                  <td>All environments have automated + manual termination. Tested weekly.</td>
+                </tr>
+                <tr>
+                  <td><strong>Network Isolation</strong></td>
+                  <td><span class="status-chip active">Enforced</span></td>
+                  <td>Containerized execution. No external network access without explicit allowlist.</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Exfiltration</strong></td>
+                  <td><span class="status-chip active">Monitored</span></td>
+                  <td>0 alerts in last 30 days. All output channels logged and audited.</td>
+                </tr>
+                <tr>
+                  <td><strong>EU AI Act Compliance</strong></td>
+                  <td><span class="status-chip pipeline">In Progress</span></td>
+                  <td>Risk classification complete. Documentation 72% done. Target: July 2026.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYBOOKS VIEW -->
+    <div class="view-content" id="view-playbooks">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-bright);margin-bottom:0.5rem;">Transformation Playbooks</h3>
+      <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:1.5rem;">Repeatable methodologies, templates, and guides. The "suitcase" made real.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9670;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">AI Readiness Assessment Kit</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">Scoring rubrics, interview guides, report templates, benchmarks. 2-4 week engagement framework.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip active">Ready</span></div>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9881;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">Dark Factory Setup Guide</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">Trycycle deployment, container security, behavioral spec templates, agent config, CI/CD integration.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip active">Ready</span></div>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9740;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">Agent Governance Framework</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">Purpose binding, kill switches, network isolation, compliance checklists, EU AI Act mapping.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip pipeline">Beta</span></div>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9733;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">Agenteer Training Curriculum</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">9 exercises from ABC bootcamp. Adapted for enterprise delivery. Instructor + self-paced tracks.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip active">Ready</span></div>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9783;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">Legacy Migration Playbook</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">Bypass surgery approach. Parallel track setup. Hourglass migration. Incremental agent introduction.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip prospect">Draft</span></div>
+          </div>
+        </div>
+        <div class="panel" style="cursor:pointer;">
+          <div style="padding:1.5rem;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">&#9632;</div>
+            <div style="font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.25rem;">Org Transformation Guide</div>
+            <div style="font-size:0.72rem;color:var(--text-dim);line-height:1.5;">Team restructuring patterns. Role evolution mapping. Change management. Communication templates.</div>
+            <div style="margin-top:0.75rem;"><span class="status-chip prospect">Planned</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS VIEW (placeholder) -->
+    <div class="view-content" id="view-customers">
+      <h3 style="font-size:1.1rem;font-weight:800;color:var(--text-bright);margin-bottom:1.5rem;">Customer Portfolio</h3>
+      <div class="panel">
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Sector</th><th>AI Level</th><th>Engagement Type</th><th>Status</th><th>MRR</th><th>Lead</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Celebrate</strong></td><td>Enterprise</td><td>2.4</td><td>Transformation + Factory</td><td><span class="status-chip active">Active</span></td><td>$45K</td><td>Omri S.</td></tr>
+              <tr><td><strong>Bank Leumi</strong></td><td>Banking</td><td>1.5</td><td>Assessment + Governance</td><td><span class="status-chip assessment">Assessment</span></td><td>$30K</td><td>Gilad N.</td></tr>
+              <tr><td><strong>Novocures</strong></td><td>MedTech</td><td>2.1</td><td>Assessment + Roadmap</td><td><span class="status-chip assessment">Assessment</span></td><td>$15K</td><td>Omri S.</td></tr>
+              <tr><td><strong>Philips (IL)</strong></td><td>Enterprise</td><td>3.2</td><td>Full Transformation</td><td><span class="status-chip active">Active</span></td><td>$80K</td><td>Kobi A.</td></tr>
+              <tr><td><strong>Monday.com</strong></td><td>Tech</td><td>4.1</td><td>Dark Factory + Retainer</td><td><span class="status-chip active">Active</span></td><td>$60K</td><td>Gilad N.</td></tr>
+              <tr><td><strong>Fiverr</strong></td><td>Tech</td><td>3.5</td><td>Enablement + Training</td><td><span class="status-chip pipeline">Pipeline</span></td><td>--</td><td>Dori K.</td></tr>
+              <tr><td><strong>Matrix</strong></td><td>IT Services</td><td>1.0</td><td>Assessment</td><td><span class="status-chip prospect">Prospect</span></td><td>--</td><td>Omri S.</td></tr>
+              <tr><td><strong>Tufin</strong></td><td>Security</td><td>2.8</td><td>Assessment + Factory</td><td><span class="status-chip pipeline">Pipeline</span></td><td>--</td><td>Kobi A.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showView(viewId) {
+  // Hide all views
+  document.querySelectorAll('.view-content').forEach(v => v.classList.remove('active'));
+  // Show selected
+  document.getElementById('view-' + viewId).classList.add('active');
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  // Update title
+  const titles = {
+    dashboard: 'Dashboard',
+    customers: 'Customer Portfolio',
+    assessment: 'AI Readiness Assessments',
+    methodology: 'Transformation Methodology',
+    playbooks: 'Playbooks & Templates',
+    factory: 'Dark Factory Control Panel'
+  };
+  document.getElementById('page-title').textContent = titles[viewId] || 'Dashboard';
+}
+</script>
+
+</body>
+</html>

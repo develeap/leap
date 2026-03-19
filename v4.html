@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEAP by Develeap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#08080e;--s:#12121f;--s2:#181830;--b:#1a1a32;--bh:rgba(99,102,241,0.25);--t:#b0b0cc;--d:#5a5a7a;--br:#eeeef8;--w:#fff;--p:#6366f1;--pl:#818cf8;--pg:rgba(99,102,241,0.08);--g:#10b981;--gg:rgba(16,185,129,0.08);--a:#f59e0b;--ag:rgba(245,158,11,0.08);--r:#ef4444;--rg:rgba(239,68,68,0.08);--c:#06b6d4;--cg:rgba(6,182,212,0.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+a{color:var(--pl);text-decoration:none}
+.w{max-width:940px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,14,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);height:52px;display:flex;align-items:center;padding:0 28px}
+.nb{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;color:var(--br)}
+.ni{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--p),var(--c));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff}
+.nr{margin-left:auto;display:flex;gap:3px}
+.nr a{font-size:11.5px;font-weight:500;color:var(--d);padding:5px 12px;border-radius:5px;transition:all 0.15s}
+.nr a:hover{color:var(--t);background:var(--s)}
+.cta{background:var(--p)!important;color:#fff!important;font-weight:600!important}
+hr{border:none;border-top:1px solid var(--b);margin:0}
+.hero{padding:100px 0 50px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--pg);border:1px solid var(--bh);padding:4px 14px;border-radius:100px;font-size:10px;font-weight:600;color:var(--pl);margin-bottom:20px}
+.hero h1{font-size:40px;font-weight:900;line-height:1.12;letter-spacing:-0.03em;color:var(--w);max-width:780px;margin:0 auto 16px}
+.hero h1 .gr{background:linear-gradient(135deg,var(--pl),var(--c));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:15.5px;color:var(--d);max-width:620px;margin:0 auto 24px;line-height:1.75}
+.sec{padding:52px 0}
+.lb{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.13em;color:var(--pl);margin-bottom:6px}
+h2{font-size:26px;font-weight:900;line-height:1.2;letter-spacing:-0.02em;color:var(--br);margin-bottom:10px}
+.sub{font-size:14px;color:var(--d);max-width:620px;line-height:1.75;margin-bottom:22px}
+h3{font-size:17px;font-weight:800;color:var(--br);margin:22px 0 8px}
+p{font-size:13.5px;color:var(--t);line-height:1.75;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.st{background:var(--s);border:1px solid var(--b);border-radius:9px;padding:15px;text-align:center}
+.st .n{font-size:26px;font-weight:900;line-height:1}
+.st .l{font-size:9.5px;color:var(--d);margin-top:5px;font-weight:500;line-height:1.4}
+.st .sr{font-size:8px;color:var(--d);margin-top:3px;font-style:italic}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.c{background:var(--s);border:1px solid var(--b);border-radius:9px;padding:18px}
+.c h4{font-size:13px;font-weight:700;color:var(--br);margin-bottom:5px}
+.c p{font-size:12px;color:var(--d);line-height:1.65;margin:0}
+.c .hi{font-size:11px;margin-top:7px;font-weight:600;line-height:1.5}
+.co{background:var(--s);border-left:3px solid var(--p);border-radius:0 9px 9px 0;padding:15px 18px;margin:18px 0}
+.co p{font-size:12.5px;line-height:1.7;margin:0}
+.co strong{color:var(--br)}
+.fl{display:flex;gap:0;margin:18px 0}
+.fs{flex:1;padding:16px;background:var(--s);border:1px solid var(--b);text-align:center;position:relative}
+.fs:first-child{border-radius:9px 0 0 9px}
+.fs:last-child{border-radius:0 9px 9px 0}
+.fs+.fs{border-left:none}
+.fs .fn{width:24px;height:24px;border-radius:50%;background:var(--pg);color:var(--pl);display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-bottom:6px}
+.fs h4{font-size:12px;font-weight:700;color:var(--br);margin-bottom:3px}
+.fs p{font-size:10px;color:var(--d);line-height:1.5;margin:0}
+.fs .du{font-size:9px;color:var(--a);font-weight:600;margin-top:5px}
+.ar{position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:2;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;color:var(--pl);font-size:9px}
+.tl{position:relative;margin:18px 0;padding-left:28px}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--b)}
+.ti{position:relative;margin-bottom:18px}
+.ti::before{content:'';position:absolute;left:-28px;top:4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--p);background:var(--bg)}
+.ti.active::before{background:var(--p)}
+.tw{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--pl);margin-bottom:2px}
+.tt{font-size:13px;font-weight:700;color:var(--br);margin-bottom:3px}
+.td{font-size:12px;color:var(--d);line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{background:var(--s);border:1px solid var(--b);padding:3px 8px;border-radius:4px;font-size:9.5px;color:var(--t);font-weight:500}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.pc{background:var(--s);border:1px solid var(--b);border-radius:9px;padding:18px}
+.pc.feat{border-color:var(--p)}
+.pn{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--d);margin-bottom:4px}
+.pv{font-size:22px;font-weight:900;color:var(--br);line-height:1}
+.pu{font-size:11px;color:var(--d)}
+.ppd{font-size:11px;color:var(--t);margin-top:4px;line-height:1.55;margin-bottom:10px}
+.pc ul{list-style:none;padding:0}
+.pc li{font-size:10.5px;color:var(--t);padding:2px 0 2px 14px;position:relative;line-height:1.5}
+.pc li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;border:1.5px solid var(--g)}
+.pb{display:block;text-align:center;margin-top:12px;padding:8px;border-radius:6px;font-size:11px;font-weight:700;border:none;cursor:pointer}
+.pb.pp{background:var(--p);color:#fff}
+.pb.ps{background:transparent;color:var(--br);border:1px solid var(--b)}
+footer{padding:32px 0;text-align:center;border-top:1px solid var(--b);font-size:10px;color:var(--d)}
+@media(max-width:768px){.stats,.g2,.g3,.pr{grid-template-columns:1fr}.fl{flex-direction:column}.fs{border-radius:0!important}.fs+.fs{border-left:1px solid var(--b);border-top:none}.ar{display:none}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nb"><div class="ni">L</div>LEAP</div>
+<div class="nr">
+<a href="#problem">Problem</a>
+<a href="#what">What</a>
+<a href="#how">How</a>
+<a href="#agents">Agents</a>
+<a href="#abc">Training</a>
+<a href="#pricing">Pricing</a>
+<a href="#" class="cta">Talk to Us</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero w">
+<div class="badge">DevOps Engineers + AI Agents + Training</div>
+<h1>AI agents are everywhere.<br><span class="gr">Making them work is the hard part.</span></h1>
+<p class="hero-sub">Every tool in your stack now ships AI agents. GitHub, Snyk, Datadog, PagerDuty — they all have them. But 75% of enterprises fail to implement them effectively. LEAP is how Develeap solves this: experienced DevOps engineers who show up with their own battle-tested agents, a methodology for governing everything, and training to make your teams self-sufficient.</p>
+</div>
+
+<hr>
+
+<!-- THE INDUSTRY SHIFT -->
+<div class="sec w" id="problem">
+<div class="lb">Where the industry is going</div>
+<h2>Every tool has agents now. Nobody has the operating model.</h2>
+<p class="sub">The benchmark is clear: AI agents in engineering are table stakes. What separates the 6% of organizations that capture real value from the rest isn't which tools they bought — it's how they implemented, governed, and scaled them.</p>
+
+<div class="stats">
+<div class="st"><div class="n" style="color:var(--r)">75%</div><div class="l">of agentic AI implementations will fail</div><div class="sr">Forrester, 2025</div></div>
+<div class="st"><div class="n" style="color:var(--a)">6%</div><div class="l">of orgs capture real value from AI</div><div class="sr">McKinsey, 2025</div></div>
+<div class="st"><div class="n" style="color:var(--r)">-7.2%</div><div class="l">delivery stability with unmanaged AI adoption</div><div class="sr">DORA, 2024</div></div>
+<div class="st"><div class="n" style="color:var(--g)">90%</div><div class="l">of platform engineering adopters plan to expand</div><div class="sr">Google Cloud, 2025</div></div>
+</div>
+
+<h3>The benchmark: where the leaders are going</h3>
+<p>The most advanced engineering organizations are moving toward what the industry calls "agentic engineering" — AI agents embedded in every stage of the delivery pipeline: coding, reviewing, testing, deploying, monitoring, incident response, compliance. The trajectory is clear. Jensen Huang called it "the most important shift since cloud." Every major vendor (GitHub, GitLab, Datadog, PagerDuty, Snyk) is shipping native agent capabilities.</p>
+
+<p>The question is no longer "should we use AI agents?" It's "how do we make 15 different vendors' agents work together safely across our organization?"</p>
+
+<h3>Why the tools alone aren't enough</h3>
+
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--r)">The fragmentation problem</h4>
+<p>Your organization runs Snyk agents for security, Copilot for code, Datadog for incidents, PagerDuty for on-call — each with their own governance, their own policies, their own blind spots. Nobody connects them. Nobody measures the combined DORA impact. Nobody trains your teams to work alongside all of them.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--a)">The organizational problem</h4>
+<p>DORA's data shows AI adoption can decrease delivery stability. Why? Because tools don't do organizational change. Processes need redesign. Teams need training. Governance needs cross-tool coordination. The 75% failure rate isn't about bad technology — it's about missing methodology.</p>
+</div>
+</div>
+
+<div class="co">
+<p><strong>The honest question we asked ourselves:</strong> "If Snyk already does security AI and GitHub already does code review AI, what's our value?" Answer: Snyk doesn't know your Datadog setup. GitHub doesn't govern your PagerDuty agents. Nobody trains your 50 engineers to work alongside all of them coherently. And nobody shows up with their own agents built specifically for the gaps between tools. That's what we do.</p>
+</div>
+</div>
+
+<hr>
+
+<!-- WHAT LEAP IS -->
+<div class="sec w" id="what">
+<div class="lb">What LEAP Is</div>
+<h2>Three things that work together. Not a platform.</h2>
+
+<div class="g3">
+<div class="c" style="border-top:3px solid var(--p)">
+<h4>DevOps Engineers Armed with Agents</h4>
+<p>Not generic consultants. Not AI researchers. DevOps practitioners who've been deploying infrastructure for 6+ years — and who now show up equipped with battle-tested AI agents they've built and run in production.</p>
+<div class="hi" style="color:var(--pl)">The engineer is the product. The agents are their tools. Together, they can do in weeks what used to take months.</div>
+</div>
+<div class="c" style="border-top:3px solid var(--g)">
+<h4>A Growing Library of Agents</h4>
+<p>Develeap engineers continuously build, test, and improve AI agents for engineering workflows. New agents are added every week as we learn from customer deployments. You get the benefit of our entire engineering investment — not just the agents that exist today.</p>
+<div class="hi" style="color:var(--g)">We run our own Dark Factory — agents that build, review, and ship code autonomously. We bring that capability to your environment.</div>
+</div>
+<div class="c" style="border-top:3px solid var(--c)">
+<h4>ABC Training Program</h4>
+<p>Our Agenteer Boot Camp trains your engineers to work alongside AI agents, build custom agent workflows, govern them, and measure their impact. The goal: your teams run this independently.</p>
+<div class="hi" style="color:var(--c)">9 hands-on exercises. Three tracks: developers, platform engineers, engineering leaders. Graduates can implement and govern agents without us.</div>
+</div>
+</div>
+</div>
+
+<hr>
+
+<!-- OUR AGENTS -->
+<div class="sec w" id="agents">
+<div class="lb">What Our Engineers Bring</div>
+<h2>Agents we've built, tested, and run in production.</h2>
+<p class="sub">These aren't demos. These are agents our own engineers use daily in our Dark Factory — autonomous software delivery environments where AI agents build, review, test, and ship code. When we deploy at your site, we bring these with us.</p>
+
+<div class="g2">
+<div class="c">
+<h4>Code review and verification agents</h4>
+<p>Automated PR review that goes beyond what GitHub Copilot does natively — security analysis, compliance checks, behavioral testing, cross-repo impact analysis. Built from real-world DevOps patterns we've seen across 100+ customer environments.</p>
+<div class="hi" style="color:var(--pl)">Works alongside GitHub Copilot / GitLab Duo, not replacing them. Adds the governance and cross-tool layer they don't have.</div>
+</div>
+<div class="c">
+<h4>IaC automation agents</h4>
+<p>Agents that propose Terraform/Kubernetes changes from tickets, detect drift, run sandboxed plans, and enforce policy before merge. Built on patterns from hundreds of enterprise IaC deployments.</p>
+<div class="hi" style="color:var(--pl)">Integrates with your existing Terraform, Kubernetes, and cloud provider setup. Adds governance and automation on top.</div>
+</div>
+<div class="c">
+<h4>Incident triage and response agents</h4>
+<p>Summarize alerts, propose mitigations, execute pre-approved runbooks in constrained environments. Always human-in-the-loop for production actions. Drafts postmortems automatically.</p>
+<div class="hi" style="color:var(--pl)">Works with your PagerDuty, Datadog, Slack. Adds the judgment layer and organizational context that native tool agents don't have.</div>
+</div>
+<div class="c">
+<h4>Custom agents built for your workflow</h4>
+<p>Need an agent for something specific to your organization? Our engineers build custom agents tailored to your pipeline, tools, and governance requirements. Deployed to your environment, maintained by us.</p>
+<div class="hi" style="color:var(--pl)">This is where services + agents compounds. We don't just advise — we build the actual thing, deploy it, and keep it running.</div>
+</div>
+</div>
+
+<h3>Plus: we implement and govern YOUR existing tool agents</h3>
+<p>We don't ask you to replace Snyk, GitHub Copilot, or Datadog. We make them work together. Our engineers configure your existing tool agents with coherent policies, cross-tool governance, and unified measurement.</p>
+
+<div class="tags" style="margin:12px 0">
+<div class="tag">GitHub Copilot</div><div class="tag">GitLab Duo</div><div class="tag">Snyk AI</div><div class="tag">SonarQube AI</div><div class="tag">Datadog Bits AI</div><div class="tag">PagerDuty SRE Agent</div><div class="tag">Terraform + MCP</div><div class="tag">Port.io</div><div class="tag">Wiz AI-SPM</div><div class="tag">Claude Code</div><div class="tag">Cursor</div><div class="tag">OpenClaw / NemoClaw</div><div class="tag">Your own custom agents</div>
+</div>
+</div>
+
+<hr>
+
+<!-- HOW IT WORKS (DETAILED) -->
+<div class="sec w" id="how">
+<div class="lb">How It Actually Works</div>
+<h2>Week by week. Not hand-waving.</h2>
+<p class="sub">Every LEAP engagement follows the same proven structure. The pace varies by organization, but the sequence doesn't.</p>
+
+<div class="tl">
+<div class="ti active">
+<div class="tw">Weeks 1-2 &bull; Assess</div>
+<div class="tt">Map your landscape, measure your baseline</div>
+<div class="td">Our engineer sits with your platform team and engineering leaders. We map every tool, every pipeline, every agent already running. We measure your DORA baseline — deployment frequency, lead time, change failure rate, MTTR. We identify governance gaps, team readiness, and quick wins. Deliverable: a scored assessment and prioritized roadmap.</div>
+<div class="tags"><div class="tag">Tool mapping</div><div class="tag">DORA baseline</div><div class="tag">Governance gaps</div><div class="tag">Readiness scoring</div><div class="tag">Roadmap</div></div>
+</div>
+
+<div class="ti active">
+<div class="tw">Weeks 3-4 &bull; Design</div>
+<div class="tt">Agent strategy and governance framework</div>
+<div class="td">Which agents (ours + your tools') for which teams. What policies govern them. What approvals are required. What gets logged. What kills switches exist. How to measure success. We design the cross-tool governance layer that no single vendor provides.</div>
+<div class="tags"><div class="tag">Agent selection</div><div class="tag">Policy design</div><div class="tag">Approval flows</div><div class="tag">Audit framework</div><div class="tag">Kill switches</div></div>
+</div>
+
+<div class="ti active">
+<div class="tw">Weeks 5-10 &bull; Deploy + Pilot</div>
+<div class="tt">Agents running on 1-2 real teams</div>
+<div class="td">This is where it gets real. Our engineer deploys Develeap agents and configures your existing tool agents on a pilot team. Agents start doing actual work — reviewing PRs, proposing IaC changes, triaging incidents, collecting compliance evidence. Your team works alongside the agents daily. Our engineer is embedded, pair-working with your people, adjusting configurations, tuning policies. We measure DORA impact weekly.</div>
+<div class="tags"><div class="tag">Agent deployment</div><div class="tag">Pair working</div><div class="tag">Policy tuning</div><div class="tag">DORA measurement</div><div class="tag">Daily standups</div></div>
+</div>
+
+<div class="ti">
+<div class="tw">Weeks 11-14 &bull; Train</div>
+<div class="tt">ABC program for your engineers</div>
+<div class="td">We run the Agenteer Boot Camp for your team — the pilot team first, then broader rollout. Three tracks: developers (working with agents), platform engineers (governing and building agents), leaders (strategy and measurement). After this, your team can operate and extend the agent setup independently.</div>
+<div class="tags"><div class="tag">ABC Boot Camp</div><div class="tag">3 tracks</div><div class="tag">9 exercises</div><div class="tag">Hands-on</div><div class="tag">Certification</div></div>
+</div>
+
+<div class="ti">
+<div class="tw">Month 4+ &bull; Scale + Evolve</div>
+<div class="tt">Roll out to more teams. Keep evolving.</div>
+<div class="td">Roll agents to more teams. Our engineer shifts from daily embedded to weekly advisory. New agents get added as Develeap builds them and as your tools ship new capabilities. Quarterly governance review. Continuous DORA measurement. Your team runs the day-to-day; we keep the methodology and agent library evolving.</div>
+<div class="tags"><div class="tag">Team rollout</div><div class="tag">New agents</div><div class="tag">Governance updates</div><div class="tag">Quarterly review</div><div class="tag">Ongoing DORA</div></div>
+</div>
+</div>
+
+<div class="co">
+<p><strong>What makes this different from "just another consulting engagement":</strong> Our engineers don't just advise — they deploy real agents that keep running after the engagement. They don't just train — the ABC program is tied to actual agents running in your environment. And the retainer isn't "call us if you need help" — it's continuous agent evolution, because new capabilities ship every week across the industry and someone needs to evaluate, integrate, and govern them.</p>
+</div>
+</div>
+
+<hr>
+
+<!-- ABC TRAINING -->
+<div class="sec w" id="abc">
+<div class="lb">Training</div>
+<h2>ABC — Agenteer Boot Camp</h2>
+<p class="sub">The goal isn't dependency. It's self-sufficiency. After ABC, your engineers can work alongside AI agents, build custom ones, and maintain governance independently.</p>
+
+<div class="g3">
+<div class="c">
+<h4>For developers</h4>
+<p>Working with AI coding agents effectively. When to trust, when to verify. Prompt engineering for engineering. Code review in an agent-native world. Measuring personal AI impact honestly.</p>
+</div>
+<div class="c">
+<h4>For platform / DevOps engineers</h4>
+<p>Implementing, configuring, and governing AI agents across CI/CD. Agent orchestration. Policy design. Cross-tool governance. Building custom agents. DORA measurement with AI attribution.</p>
+</div>
+<div class="c">
+<h4>For engineering leaders</h4>
+<p>AI engineering strategy. Organizational design for agent-native teams. Governance frameworks. Measuring AI ROI honestly. Managing the human side — what changes, what doesn't, what to watch out for.</p>
+</div>
+</div>
+
+<p>9 hands-on exercises built from real Develeap customer deployments. Not slides — actual agent workflows your engineers build during the program. Available as part of a LEAP engagement or as a standalone program.</p>
+</div>
+
+<hr>
+
+<!-- DIFFERENTIATION -->
+<div class="sec w">
+<div class="lb">Why Develeap</div>
+<h2>What we bring that nobody else combines.</h2>
+
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--pl)">vs. Tool vendors (Snyk, GitHub, Datadog)</h4>
+<p>They build great AI features for THEIR tool. They don't govern agents across ALL your tools. They don't embed engineers. They don't train your teams. They don't build custom agents for your specific gaps. We do all of that.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--pl)">vs. Big consultancies (Accenture, Deloitte)</h4>
+<p>They have scale and brand. They don't have DevOps practitioners who've deployed agents in real pipelines. They advise on strategy — we actually build and deploy the agents. Our engineers have been embedded in 100+ enterprise DevOps environments.</p>
+</div>
+</div>
+<div class="g2">
+<div class="c">
+<h4 style="color:var(--pl)">vs. Platform companies (Port.io, Harness)</h4>
+<p>They build great orchestration platforms. But someone still needs to implement them, design policies, build custom agents, train teams, and manage the organizational change. That's us. We work WITH platform vendors, not against them.</p>
+</div>
+<div class="c">
+<h4 style="color:var(--pl)">vs. DIY</h4>
+<p>75% of enterprises that build agentic architectures alone fail (Forrester). Not because the tech is hard. Because the organizational change is hard. We've done it across dozens of customers. We know what breaks and how to prevent it.</p>
+</div>
+</div>
+
+<div class="co">
+<p><strong>The compound advantage:</strong> A tool vendor gives you one tool's agents. A consultancy gives you advice. A platform gives you orchestration. Develeap gives you experienced DevOps engineers + our own agents + implementation of YOUR tool agents + governance across everything + training for your team. Nobody else combines all five.</p>
+</div>
+</div>
+
+<hr>
+
+<!-- PRICING -->
+<div class="sec w" id="pricing">
+<div class="lb">How to Work With Us</div>
+<h2>Start where it makes sense. Build from there.</h2>
+<p class="sub">Every model includes Develeap engineers. Because the technology isn't the hard part — the implementation is.</p>
+
+<div class="pr">
+<div class="pc">
+<div class="pn">Assess</div>
+<div class="pv">Fixed price</div>
+<div class="ppd">AI Engineering Readiness Assessment. Understand where you are, what to do first.</div>
+<ul>
+<li>Tool & agent landscape mapping</li>
+<li>DORA baseline measurement</li>
+<li>Governance gap analysis</li>
+<li>Team readiness scoring</li>
+<li>Prioritized roadmap</li>
+</ul>
+<div class="du" style="font-size:10px;color:var(--a);font-weight:600;margin-top:8px">2-3 weeks</div>
+<button class="pb ps">Entry point</button>
+</div>
+
+<div class="pc feat">
+<div class="pn" style="color:var(--pl)">Transform</div>
+<div class="pv">Milestone-based</div>
+<div class="ppd">Full LEAP program. Assessment + agent deployment + governance + ABC training + rollout.</div>
+<ul>
+<li>Everything in Assess</li>
+<li>Agent strategy & policy design</li>
+<li>Develeap agents deployed to pilot team</li>
+<li>Your tool agents configured & governed</li>
+<li>ABC training for your engineers</li>
+<li>DORA before/after measurement</li>
+</ul>
+<div class="du" style="font-size:10px;color:var(--a);font-weight:600;margin-top:8px">12-16 weeks</div>
+<button class="pb pp">Most popular</button>
+</div>
+
+<div class="pc">
+<div class="pn">Embedded Engineer</div>
+<div class="pv">Monthly</div>
+<div class="ppd">A Develeap engineer embedded with your team — but now they come armed with agents, methodology, and the full LEAP toolkit.</div>
+<ul>
+<li>Dedicated DevOps/platform engineer</li>
+<li>Deploys & maintains agents in your env</li>
+<li>Ongoing governance & policy management</li>
+<li>Builds custom agents for your workflows</li>
+<li>Trains your team continuously</li>
+<li>Includes agent library access</li>
+</ul>
+<div class="du" style="font-size:10px;color:var(--a);font-weight:600;margin-top:8px">Ongoing</div>
+<button class="pb ps">Familiar model, upgraded</button>
+</div>
+
+<div class="pc">
+<div class="pn">ABC Training</div>
+<div class="pv">Per cohort</div>
+<div class="ppd">Standalone Agenteer Boot Camp. For orgs that want to upskill their teams first.</div>
+<ul>
+<li>3 tracks (dev, platform, leaders)</li>
+<li>9 hands-on exercises</li>
+<li>Real agent workflow building</li>
+<li>Customized to your tool stack</li>
+<li>Certification</li>
+</ul>
+<div class="du" style="font-size:10px;color:var(--a);font-weight:600;margin-top:8px">4-6 weeks</div>
+<button class="pb ps">Training-first entry</button>
+</div>
+</div>
+
+<div class="co">
+<p><strong>Notice the "Embedded Engineer" tier.</strong> This is the model Develeap customers already know — a dedicated engineer on your team. The difference: now they come with AI agents, a growing agent library, governance methodology, and training capability. Same relationship. 10x the output. This is how the old model becomes the new one.</p>
+</div>
+</div>
+
+<hr>
+
+<!-- BOTTOM LINE -->
+<div class="sec w">
+<div class="lb">The Bottom Line</div>
+<h2>Built by DevOps engineers. Delivered as DevOps engineers + agents + training.</h2>
+
+<p>Develeap has been embedding DevOps engineers in enterprise environments for 6+ years. We understand infrastructure, pipelines, governance, and organizational change at the practitioner level — not from a strategy deck.</p>
+
+<p>Now those engineers show up with something new: AI agents they've built and run in production. A methodology for governing agents across your entire tool stack. And a training program that makes your teams self-sufficient.</p>
+
+<p>The industry benchmark is clear: every tool will have agents. The organizations that win will be the ones that implement them coherently, govern them safely, and train their teams to work alongside them. That's what LEAP is.</p>
+
+<p style="color:var(--br);font-weight:700;margin-top:16px">People who build agents + agents that actually work + training that creates independence.</p>
+<p style="color:var(--d);font-size:12px">Not a platform. Not a dashboard. Not another tool. A complete operating model for AI-native engineering, delivered by the people who built it.</p>
+</div>
+
+<footer>
+<div class="w">
+<p><strong>LEAP by Develeap</strong></p>
+<p style="margin-top:3px">V4 &bull; March 2026</p>
+</div>
+</footer>
+
+</body>
+</html>

@@ -3,612 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEAP - Governed AI Agents for Your Engineering Pipeline</title>
+<title>LEAP by Develeap — All Versions</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-  :root{
-    --bg:#08080e;--bg2:#0d0d16;--surf:#12121f;--surf2:#181830;
-    --brd:#1a1a32;--brd-h:rgba(99,102,241,0.3);
-    --txt:#b0b0cc;--dim:#5a5a7a;--bright:#eeeef8;--white:#fff;
-    --pri:#6366f1;--pri-l:#818cf8;--pri-d:#4f46e5;--pri-g:rgba(99,102,241,0.08);
-    --grn:#10b981;--grn-g:rgba(16,185,129,0.08);
-    --amb:#f59e0b;--amb-g:rgba(245,158,11,0.08);
-    --red:#ef4444;--red-g:rgba(239,68,68,0.08);
-    --cyn:#06b6d4;--cyn-g:rgba(6,182,212,0.08);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  a{color:var(--pri-l);text-decoration:none}
-
-  .container{max-width:1140px;margin:0 auto;padding:0 24px}
-
-  /* Nav */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(8,8,14,0.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--brd);height:56px;display:flex;align-items:center;padding:0 32px}
-  .nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--bright)}
-  .nav-icon{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--pri),var(--cyn));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
-  .nav-links{margin-left:auto;display:flex;gap:4px}
-  .nav-links a{font-size:12.5px;font-weight:500;color:var(--dim);padding:6px 14px;border-radius:6px;transition:all 0.15s}
-  .nav-links a:hover{color:var(--txt);background:var(--surf)}
-  .nav-cta{background:var(--pri)!important;color:#fff!important;font-weight:600!important}
-  .nav-cta:hover{background:var(--pri-l)!important}
-
-  /* Hero */
-  .hero{padding:140px 0 80px;text-align:center;position:relative}
-  .hero::before{content:'';position:absolute;top:40px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,0.08)0%,transparent 65%);pointer-events:none}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--pri-g);border:1px solid var(--brd-h);padding:5px 16px;border-radius:100px;font-size:11px;font-weight:600;color:var(--pri-l);margin-bottom:24px}
-  .hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:blink 2s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-  .hero h1{font-size:52px;font-weight:900;line-height:1.08;letter-spacing:-0.03em;color:var(--white);max-width:800px;margin:0 auto 20px}
-  .hero h1 .grad{background:linear-gradient(135deg,var(--pri-l),var(--cyn));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero-sub{font-size:18px;color:var(--dim);max-width:620px;margin:0 auto 32px;line-height:1.7}
-  .hero-ctas{display:flex;gap:12px;justify-content:center}
-  .btn-l{padding:12px 28px;border-radius:8px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all 0.15s}
-  .btn-pri{background:var(--pri);color:#fff}.btn-pri:hover{background:var(--pri-l)}
-  .btn-sec{background:transparent;color:var(--bright);border:1px solid var(--brd)}.btn-sec:hover{background:var(--surf)}
-
-  /* Section */
-  .sect{padding:80px 0}
-  .sect-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--pri-l);margin-bottom:8px}
-  .sect h2{font-size:36px;font-weight:900;line-height:1.15;letter-spacing:-0.02em;color:var(--bright);margin-bottom:12px}
-  .sect .sub{font-size:16px;color:var(--dim);max-width:600px;line-height:1.7;margin-bottom:32px}
-
-  .divider{border:none;border-top:1px solid var(--brd);margin:0}
-
-  /* Problem Statement */
-  .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .prob-card{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:24px}
-  .prob-card .prob-num{font-size:36px;font-weight:900;line-height:1}
-  .prob-card .prob-src{font-size:10px;color:var(--dim);margin-top:2px;margin-bottom:8px;font-weight:500}
-  .prob-card .prob-txt{font-size:13px;color:var(--txt);line-height:1.6}
-
-  /* How it works */
-  .how-flow{display:flex;gap:0;margin:32px 0}
-  .how-step{flex:1;padding:24px;background:var(--surf);border:1px solid var(--brd);position:relative;text-align:center}
-  .how-step:first-child{border-radius:12px 0 0 12px}
-  .how-step:last-child{border-radius:0 12px 12px 0}
-  .how-step+.how-step{border-left:none}
-  .how-step .step-num{width:32px;height:32px;border-radius:50%;background:var(--pri-g);color:var(--pri-l);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-bottom:10px}
-  .how-step h4{font-size:14px;font-weight:700;color:var(--bright);margin-bottom:6px}
-  .how-step p{font-size:11.5px;color:var(--dim);line-height:1.6}
-  .how-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:2;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;color:var(--pri-l);font-size:12px}
-
-  /* Agent Pack Cards */
-  .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}
-  .pack{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:24px;transition:all 0.2s;cursor:default}
-  .pack:hover{border-color:var(--brd-h);background:var(--surf2)}
-  .pack-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-  .pack-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
-  .pack-icon.blue{background:var(--pri-g);border:1px solid var(--brd-h)}
-  .pack-icon.green{background:var(--grn-g);border:1px solid rgba(16,185,129,0.2)}
-  .pack-icon.amber{background:var(--amb-g);border:1px solid rgba(245,158,11,0.2)}
-  .pack-icon.cyan{background:var(--cyn-g);border:1px solid rgba(6,182,212,0.2)}
-  .pack-icon.red{background:var(--red-g);border:1px solid rgba(239,68,68,0.2)}
-  .pack h3{font-size:15px;font-weight:700;color:var(--bright)}
-  .pack .pack-tagline{font-size:10.5px;color:var(--dim);font-weight:500}
-  .pack-desc{font-size:12.5px;color:var(--txt);line-height:1.65;margin-bottom:14px}
-  .pack-what{font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
-  .pack-actions{display:flex;flex-direction:column;gap:4px}
-  .pack-action{font-size:11.5px;color:var(--txt);padding-left:16px;position:relative;line-height:1.5}
-  .pack-action::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--pri-l)}
-  .pack-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center}
-  .pack-deploys{font-size:10px;color:var(--dim);font-weight:500}
-  .pack-trigger{font-size:10px;font-weight:600;color:var(--pri-l);background:var(--pri-g);padding:3px 8px;border-radius:4px}
-
-  /* GitHub PR Mock */
-  .gh-mock{background:#0d1117;border:1px solid #30363d;border-radius:12px;overflow:hidden;margin:32px 0;font-family:'JetBrains Mono',monospace}
-  .gh-top{background:#161b22;padding:14px 20px;border-bottom:1px solid #30363d;display:flex;align-items:center;gap:10px}
-  .gh-dot{width:12px;height:12px;border-radius:50%}
-  .gh-top-title{color:#c9d1d9;font-size:13px;font-weight:600;margin-left:8px;font-family:'Inter',sans-serif}
-  .gh-body{padding:20px}
-  .gh-pr{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px;margin-bottom:12px}
-  .gh-pr-title{color:#58a6ff;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;margin-bottom:4px}
-  .gh-pr-meta{color:#8b949e;font-size:11px;font-family:'Inter',sans-serif}
-  .gh-pr-labels{display:flex;gap:6px;margin-top:8px}
-  .gh-label{font-size:10px;font-weight:600;padding:2px 8px;border-radius:12px;font-family:'Inter',sans-serif}
-  .gh-label.green{background:rgba(35,134,54,0.4);color:#3fb950;border:1px solid rgba(35,134,54,0.6)}
-  .gh-label.purple{background:rgba(137,87,229,0.2);color:#bc8cff;border:1px solid rgba(137,87,229,0.4)}
-  .gh-label.blue{background:rgba(56,139,253,0.15);color:#58a6ff;border:1px solid rgba(56,139,253,0.3)}
-  .gh-label.yellow{background:rgba(187,128,9,0.15);color:#d29922;border:1px solid rgba(187,128,9,0.3)}
-  .gh-comment{display:flex;gap:12px;margin-top:16px}
-  .gh-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--cyn));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;font-family:'Inter',sans-serif}
-  .gh-comment-body{background:#161b22;border:1px solid #30363d;border-radius:8px;flex:1}
-  .gh-comment-head{padding:8px 14px;border-bottom:1px solid #30363d;font-size:11px;font-family:'Inter',sans-serif}
-  .gh-comment-head strong{color:#c9d1d9}
-  .gh-comment-head span{color:#8b949e}
-  .gh-comment-content{padding:14px;font-size:12px;color:#c9d1d9;line-height:1.7;font-family:'Inter',sans-serif}
-  .gh-check{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11.5px;font-family:'Inter',sans-serif}
-  .gh-check .icon-ok{color:#3fb950}
-  .gh-check .icon-warn{color:#d29922}
-  .gh-check .check-name{color:#c9d1d9;font-weight:500}
-  .gh-check .check-detail{color:#8b949e;margin-left:auto;font-size:10px}
-
-  /* Slack Mock */
-  .slack-mock{background:#1a1d21;border:1px solid #383a3f;border-radius:12px;overflow:hidden;margin:32px 0}
-  .slack-top{background:#19171d;padding:12px 20px;border-bottom:1px solid #383a3f;display:flex;align-items:center;gap:8px}
-  .slack-channel{color:#d1d2d3;font-size:14px;font-weight:700;font-family:'Inter',sans-serif}
-  .slack-body{padding:16px 20px}
-  .slack-msg{display:flex;gap:12px;margin-bottom:16px}
-  .slack-msg:last-child{margin-bottom:0}
-  .slack-av{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-  .slack-av.bot{background:linear-gradient(135deg,var(--pri),var(--cyn))}
-  .slack-msg-body{flex:1}
-  .slack-sender{font-size:13px;font-weight:700;color:#d1d2d3;font-family:'Inter',sans-serif}
-  .slack-sender .tag{font-size:9px;font-weight:600;background:rgba(99,102,241,0.2);color:var(--pri-l);padding:1px 5px;border-radius:3px;margin-left:6px;vertical-align:middle;font-family:'Inter',sans-serif}
-  .slack-time{font-size:10px;color:#616061;margin-left:6px;font-family:'Inter',sans-serif}
-  .slack-text{font-size:13px;color:#d1d2d3;line-height:1.65;margin-top:4px;font-family:'Inter',sans-serif}
-  .slack-block{background:#222529;border-left:4px solid var(--pri);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:8px;font-size:12px;color:#d1d2d3;line-height:1.6;font-family:'Inter',sans-serif}
-  .slack-btn{display:inline-flex;padding:4px 12px;border:1px solid #383a3f;border-radius:4px;font-size:11px;font-weight:600;color:#d1d2d3;margin-top:8px;margin-right:6px;cursor:pointer;font-family:'Inter',sans-serif}
-  .slack-btn:hover{background:#383a3f}
-  .slack-btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
-
-  /* Pricing */
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0}
-  .price-card{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:28px}
-  .price-card.featured{border-color:var(--pri);background:var(--surf2)}
-  .price-card .price-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--dim);margin-bottom:8px}
-  .price-card .price-val{font-size:32px;font-weight:900;color:var(--bright);line-height:1}
-  .price-card .price-unit{font-size:13px;color:var(--dim);font-weight:400}
-  .price-card .price-desc{font-size:12.5px;color:var(--txt);margin-top:8px;line-height:1.6;margin-bottom:16px}
-  .price-features{list-style:none;padding:0}
-  .price-features li{font-size:12px;color:var(--txt);padding:4px 0;padding-left:18px;position:relative;line-height:1.5}
-  .price-features li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;border:2px solid var(--grn)}
-  .price-btn{display:block;width:100%;text-align:center;margin-top:20px;padding:10px;border-radius:8px;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:all 0.15s}
-  .price-btn.pri{background:var(--pri);color:#fff}.price-btn.pri:hover{background:var(--pri-l)}
-  .price-btn.sec{background:transparent;color:var(--bright);border:1px solid var(--brd)}.price-btn.sec:hover{background:var(--surf)}
-
-  /* Architecture */
-  .arch-box{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:32px;margin:32px 0;text-align:center}
-  .arch-box pre{text-align:left;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--txt);line-height:1.8;display:inline-block;margin:0 auto}
-  .arch-box pre .hl{color:var(--pri-l);font-weight:600}
-  .arch-box pre .grn{color:var(--grn)}
-  .arch-box pre .cyn{color:var(--cyn)}
-  .arch-box pre .dim{color:var(--dim)}
-  .arch-box pre .amb{color:var(--amb)}
-
-  /* Footer */
-  footer{padding:60px 0 40px;text-align:center;border-top:1px solid var(--brd);font-size:11px;color:var(--dim)}
-
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-
-  /* MOCK BANNER */
-  .mock-top{position:fixed;top:0;left:0;right:0;z-index:999;background:linear-gradient(90deg,var(--pri),#06b6d4);text-align:center;padding:5px;font-size:10px;font-weight:700;color:#fff;letter-spacing:0.12em;text-transform:uppercase}
-  nav{top:28px}
-  .hero{padding-top:168px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+h1{font-size:32px;font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:8px;text-align:center}
+h1 span{background:linear-gradient(135deg,#818cf8,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:14px;color:#5a5a7a;text-align:center;max-width:500px;line-height:1.7;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:860px;width:100%}
+.card{background:#12121f;border:1px solid #1a1a32;border-radius:12px;padding:24px;transition:all 0.2s;cursor:pointer;text-decoration:none;display:block}
+.card:hover{border-color:rgba(99,102,241,0.4);background:#181830;transform:translateY(-2px)}
+.card .tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:10px}
+.card .tag.latest{background:rgba(16,185,129,0.1);color:#10b981}
+.card .tag.v3{background:rgba(245,158,11,0.1);color:#f59e0b}
+.card .tag.v2{background:rgba(99,102,241,0.1);color:#818cf8}
+.card .tag.v1{background:rgba(6,182,212,0.1);color:#06b6d4}
+.card .tag.strat{background:rgba(168,85,247,0.1);color:#a855f7}
+.card h3{font-size:16px;font-weight:800;color:#eeeef8;margin-bottom:6px;letter-spacing:-0.01em}
+.card p{font-size:12px;color:#5a5a7a;line-height:1.6}
+.card .change{font-size:11px;color:#818cf8;margin-top:10px;font-weight:600}
+footer{margin-top:40px;font-size:10px;color:#5a5a7a;text-align:center}
 </style>
 </head>
 <body>
-<div class="mock-top">PRODUCT CONCEPT &bull; NOT LIVE &bull; "What does the thing we sell actually look like?"</div>
 
-<nav>
-  <div class="nav-brand"><div class="nav-icon">L</div>LEAP</div>
-  <div class="nav-links">
-    <a href="#problem">Problem</a>
-    <a href="#how">How It Works</a>
-    <a href="#agents">Agent Packs</a>
-    <a href="#experience">Experience</a>
-    <a href="#arch">Architecture</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#" class="nav-cta">Deploy LEAP</a>
-  </div>
-</nav>
+<h1>LEAP <span>Version Hub</span></h1>
+<p class="sub">All iterations of the LEAP product concept. Click any version to view it. V4 is the current recommended version.</p>
 
-<!-- HERO -->
-<div class="hero container">
-  <div class="hero-badge"><div class="dot"></div> Now in Early Access</div>
-  <h1>Governed AI agents that <span class="grad">do your DevOps work</span></h1>
-  <p class="hero-sub">LEAP deploys pre-built, sandboxed, policy-gated AI agents directly into your CI/CD pipeline. They review code, manage infrastructure, triage incidents, and collect compliance evidence. You see results in GitHub, Slack, and Jira — not another dashboard.</p>
-  <div class="hero-ctas">
-    <button class="btn-l btn-pri">Install GitHub App</button>
-    <button class="btn-l btn-sec">Watch 3-min Demo</button>
-  </div>
-</div>
+<div class="grid">
 
-<hr class="divider">
+<a class="card" href="v4.html">
+<div class="tag latest">V4 — Current</div>
+<h3>People + Agents + Training</h3>
+<p>The honest version. DevOps engineers armed with their own agents + methodology for governing all tool agents + ABC training. Hybrid pricing with embedded engineer tier.</p>
+<div class="change">Key: "Embedded Engineer" bridge model. HOW explained week-by-week. Develeap's own Dark Factory agents.</div>
+</a>
 
-<!-- PROBLEM -->
-<div class="sect container" id="problem">
-  <div class="sect-label">The Problem</div>
-  <h2>AI made code cheap. It made everything else expensive.</h2>
-  <p class="sub">DORA's decade report found that AI adoption improves local productivity but can decrease delivery throughput and stability. The bottleneck moved — and nobody is solving the new one.</p>
+<a class="card" href="v3.html">
+<div class="tag v3">V3 — Honest Pivot</div>
+<h3>Tool-Agnostic Implementation</h3>
+<p>After discovering every vendor already ships AI agents. Repositioned as "making your existing tools work together." Dropped Develeap's own agents (mistake corrected in V4).</p>
+<div class="change">Key insight: the gap is organizational, not technological. 75% failure rate (Forrester).</div>
+</a>
 
-  <div class="problem-grid">
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--red)">3x</div>
-      <div class="prob-src">Snyk / Academic Research, 2025</div>
-      <div class="prob-txt">AI-generated code has 3x the defect rate of human-authored code. ~29% of AI-generated Python contains security vulnerabilities.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--amb)">96%</div>
-      <div class="prob-src">DORA State of DevOps, 2024</div>
-      <div class="prob-txt">of developers don't fully trust AI-generated code. 39% report "little to no trust." Yet AI code volumes keep rising.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--red)">-7.2%</div>
-      <div class="prob-src">DORA Decade Report</div>
-      <div class="prob-txt">AI adoption is associated with estimated decreases in delivery throughput and stability. Local speed doesn't equal system-level reliability.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--amb)">63%</div>
-      <div class="prob-src">Microsoft Security / MintMCP, 2026</div>
-      <div class="prob-txt">of organizations cannot enforce purpose limitations on their AI agents. 60% lack kill-switch capability. EU AI Act enforces Aug 2026.</div>
-    </div>
-  </div>
-</div>
+<a class="card" href="v2-product.html">
+<div class="tag v2">V2 — Product Page</div>
+<h3>Governed AI Agents (Product Marketing)</h3>
+<p>First "not a dashboard" version. Agent packs deployed into customer CI/CD. GitHub PR mock, Slack mock. Snyk-like model. Per-action pricing.</p>
+<div class="change">Key shift: agents that DO work vs. dashboards that SHOW data.</div>
+</a>
 
-<hr class="divider">
+<a class="card" href="v2-dashboard.html">
+<div class="tag v1">V2 — Customer Dashboard</div>
+<h3>AI Delivery Governance Dashboard</h3>
+<p>DORA metrics + AI impact + agent governance + compliance. Customer-facing dashboard with clickable views. (Saar: "too internal — what is the product we sell?")</p>
+<div class="change">Good research: DORA attribution, verification hub, AI trust index. Wrong format.</div>
+</a>
 
-<!-- HOW IT WORKS -->
-<div class="sect container" id="how">
-  <div class="sect-label">How It Works</div>
-  <h2>Install. Configure. Agents start working.</h2>
-  <p class="sub">LEAP agents live inside your pipeline — not beside it. They do actual work in your GitHub, Slack, PagerDuty, Terraform, and Jira. No new dashboard to check.</p>
+<a class="card" href="v1-internal.html">
+<div class="tag v1">V1 — Internal Platform</div>
+<h3>Develeap Internal Console</h3>
+<p>The first mock. An internal CRM for Develeap consultants to track their customers. (Saar: "this is internal, not what we sell.")</p>
+<div class="change">Lesson: a dashboard for US is not a product for THEM.</div>
+</a>
 
-  <div class="how-flow">
-    <div class="how-step">
-      <div class="step-num">1</div>
-      <h4>Install</h4>
-      <p>Add the LEAP GitHub App to your org. Or deploy the K8s Operator. Takes 5 minutes. Zero code changes.</p>
-      <div class="how-arrow">&rarr;</div>
-    </div>
-    <div class="how-step">
-      <div class="step-num">2</div>
-      <h4>Choose Agent Packs</h4>
-      <p>Activate pre-built agents: IaC, Code Review, Incident Triage, Compliance, FinOps. Each one is battle-tested and governed.</p>
-      <div class="how-arrow">&rarr;</div>
-    </div>
-    <div class="how-step">
-      <div class="step-num">3</div>
-      <h4>Set Policies</h4>
-      <p>Define what agents can and can't do. Block secrets, enforce SLSA, require human approval for risky changes. OPA-based.</p>
-      <div class="how-arrow">&rarr;</div>
-    </div>
-    <div class="how-step">
-      <div class="step-num">4</div>
-      <h4>Agents Do Work</h4>
-      <p>See results where you already work: PRs in GitHub, alerts in Slack, tickets in Jira. Agents are sandboxed in Firecracker microVMs.</p>
-    </div>
-  </div>
-</div>
+<a class="card" href="strategy.html">
+<div class="tag strat">Strategy</div>
+<h3>Full Strategic Analysis</h3>
+<p>The complete strategic analysis document. 14 sections covering market shifts, DevOps evolution, strategic options, recommendations, 12-month plan, risks, and messaging.</p>
+<div class="change">Based on: transcript, DORA data, Trycycle analysis, ChatGPT deep search, market research.</div>
+</a>
 
-<hr class="divider">
-
-<!-- AGENT PACKS -->
-<div class="sect container" id="agents">
-  <div class="sect-label">Agent Packs</div>
-  <h2>Pre-built agents for real DevOps workflows</h2>
-  <p class="sub">Not generic "AI assistants." Purpose-built agents for specific engineering workflows, with built-in guardrails, audit trails, and policy gates.</p>
-
-  <div class="pack-grid">
-    <div class="pack">
-      <div class="pack-head">
-        <div class="pack-icon blue">&#9881;</div>
-        <div><h3>IaC Agent</h3><div class="pack-tagline">Infrastructure-as-Code changes, safely</div></div>
-      </div>
-      <div class="pack-desc">Proposes Terraform and Kubernetes changes based on tickets, drift detection, or cost optimization signals. Every change is sandboxed, tested, and policy-gated before merge.</div>
-      <div class="pack-what">What it actually does:</div>
-      <div class="pack-actions">
-        <div class="pack-action">Opens PRs with Terraform changes from Jira tickets</div>
-        <div class="pack-action">Detects infrastructure drift, proposes remediation PRs</div>
-        <div class="pack-action">Runs <code>terraform plan</code> in Firecracker sandbox</div>
-        <div class="pack-action">Enforces SLSA provenance on all IaC artifacts</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys">Deployed via: GitHub App + CI Action</div>
-        <div class="pack-trigger">Trigger: PR / Jira / Drift</div>
-      </div>
-    </div>
-
-    <div class="pack">
-      <div class="pack-head">
-        <div class="pack-icon green">&#9670;</div>
-        <div><h3>Review Agent</h3><div class="pack-tagline">Verification that scales with AI code</div></div>
-      </div>
-      <div class="pack-desc">Reviews every PR for security risks, policy violations, secret leakage, and dependency issues. Extra scrutiny on AI-generated code. Posts review comments directly in GitHub.</div>
-      <div class="pack-what">What it actually does:</div>
-      <div class="pack-actions">
-        <div class="pack-action">Detects secrets, hardcoded credentials, API keys</div>
-        <div class="pack-action">Flags OWASP LLM Top 10 risks in AI-generated code</div>
-        <div class="pack-action">Checks SLSA/SSDF supply chain compliance</div>
-        <div class="pack-action">Blocks merge on policy violations (configurable)</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys">Deployed via: GitHub App (webhook)</div>
-        <div class="pack-trigger">Trigger: Every PR</div>
-      </div>
-    </div>
-
-    <div class="pack">
-      <div class="pack-head">
-        <div class="pack-icon amber">&#9654;</div>
-        <div><h3>Incident Agent</h3><div class="pack-tagline">Triage, runbooks, postmortems</div></div>
-      </div>
-      <div class="pack-desc">Summarizes alerts, proposes mitigations, executes pre-approved runbooks in constrained environments. Drafts postmortems. Always human-in-the-loop for production changes.</div>
-      <div class="pack-what">What it actually does:</div>
-      <div class="pack-actions">
-        <div class="pack-action">Summarizes PagerDuty/Datadog alerts in Slack</div>
-        <div class="pack-action">Proposes runbook execution (requires human approval)</div>
-        <div class="pack-action">Drafts postmortem from incident timeline</div>
-        <div class="pack-action">Creates follow-up Jira tickets automatically</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys">Deployed via: Slack Bot + PagerDuty webhook</div>
-        <div class="pack-trigger">Trigger: Alert / P1-P3</div>
-      </div>
-    </div>
-
-    <div class="pack">
-      <div class="pack-head">
-        <div class="pack-icon cyan">&#9740;</div>
-        <div><h3>Compliance Agent</h3><div class="pack-tagline">Evidence collection, continuously</div></div>
-      </div>
-      <div class="pack-desc">Maps your engineering controls to EU AI Act, NIST AI RMF, ISO 42001, SLSA, and OWASP. Automatically collects evidence from CI/CD, deploys, and agent activity.</div>
-      <div class="pack-what">What it actually does:</div>
-      <div class="pack-actions">
-        <div class="pack-action">Maps pipeline controls to compliance frameworks</div>
-        <div class="pack-action">Collects evidence artifacts for audit (automatic)</div>
-        <div class="pack-action">Generates compliance reports on-demand</div>
-        <div class="pack-action">Alerts on compliance gaps before auditors find them</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys">Deployed via: CI Action + API integrations</div>
-        <div class="pack-trigger">Trigger: Continuous / On-demand</div>
-      </div>
-    </div>
-
-    <div class="pack">
-      <div class="pack-head">
-        <div class="pack-icon red">&#9733;</div>
-        <div><h3>FinOps Agent</h3><div class="pack-tagline">Cost governance for AI-heavy pipelines</div></div>
-      </div>
-      <div class="pack-desc">Reviews infrastructure changes for cost impact before merge. Tracks token costs per agent. Flags expensive AI-generated patterns. Proposes savings.</div>
-      <div class="pack-what">What it actually does:</div>
-      <div class="pack-actions">
-        <div class="pack-action">Estimates cost impact of IaC changes pre-merge</div>
-        <div class="pack-action">Tracks LLM token costs per workflow</div>
-        <div class="pack-action">Identifies idle GPU/compute and proposes cleanup</div>
-        <div class="pack-action">Weekly cost report in Slack</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys">Deployed via: CI Action + Cloud APIs</div>
-        <div class="pack-trigger">Trigger: PR / Schedule</div>
-      </div>
-    </div>
-
-    <div class="pack" style="border-style:dashed">
-      <div class="pack-head">
-        <div class="pack-icon blue" style="opacity:0.5">+</div>
-        <div><h3 style="color:var(--dim)">Custom Agent</h3><div class="pack-tagline">Built for your workflow by Develeap</div></div>
-      </div>
-      <div class="pack-desc" style="color:var(--dim)">Need an agent for a workflow we don't have pre-built? Develeap's engineering team builds custom agent packs tailored to your pipeline, governance requirements, and tools.</div>
-      <div class="pack-what">Develeap professional services:</div>
-      <div class="pack-actions">
-        <div class="pack-action" style="color:var(--dim)">Discovery workshop (what to automate, what not to)</div>
-        <div class="pack-action" style="color:var(--dim)">Agent development using Trycycle framework</div>
-        <div class="pack-action" style="color:var(--dim)">Policy design + behavioral spec authoring</div>
-        <div class="pack-action" style="color:var(--dim)">Deployment, monitoring, ongoing maintenance</div>
-      </div>
-      <div class="pack-footer">
-        <div class="pack-deploys" style="color:var(--dim)">Delivery: 4-8 weeks</div>
-        <div class="pack-trigger" style="background:none;border:1px dashed var(--dim);color:var(--dim)">Custom</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- WHAT YOU ACTUALLY SEE -->
-<div class="sect container" id="experience">
-  <div class="sect-label">What You Actually See</div>
-  <h2>Results where you already work — not another tab</h2>
-  <p class="sub">LEAP agents post results directly into GitHub and Slack. No new UI to learn. No dashboard to check. The work shows up where your team already lives.</p>
-
-  <div class="two-col">
-    <!-- GitHub Mock -->
-    <div>
-      <p style="font-size:11px;color:var(--dim);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em">In GitHub</p>
-      <div class="gh-mock">
-        <div class="gh-top">
-          <div class="gh-dot" style="background:#ff5f56"></div>
-          <div class="gh-dot" style="background:#ffbd2e"></div>
-          <div class="gh-dot" style="background:#27c93f"></div>
-          <div class="gh-top-title">acme-corp / platform-infra</div>
-        </div>
-        <div class="gh-body">
-          <div class="gh-pr">
-            <div class="gh-pr-title">fix: resolve staging GPU drift — scale nodepool to declared state</div>
-            <div class="gh-pr-meta">
-              <strong style="color:#c9d1d9">leap-iac-agent</strong> opened this pull request 14 minutes ago &bull; 3 files changed
-            </div>
-            <div class="gh-pr-labels">
-              <span class="gh-label purple">leap/iac-agent</span>
-              <span class="gh-label blue">drift-remediation</span>
-              <span class="gh-label green">policy-passed</span>
-            </div>
-          </div>
-          <div class="gh-comment">
-            <div class="gh-avatar">L</div>
-            <div class="gh-comment-body">
-              <div class="gh-comment-head"><strong>leap-review-agent</strong> <span>reviewed 2 minutes ago</span></div>
-              <div class="gh-comment-content">
-                <div class="gh-check"><span class="icon-ok" style="font-weight:bold">&#10003;</span><span class="check-name">Policy: SLSA Level 2 provenance</span><span class="check-detail">Verified</span></div>
-                <div class="gh-check"><span class="icon-ok" style="font-weight:bold">&#10003;</span><span class="check-name">Policy: No secrets detected</span><span class="check-detail">0 findings</span></div>
-                <div class="gh-check"><span class="icon-ok" style="font-weight:bold">&#10003;</span><span class="check-name">Policy: terraform plan succeeded</span><span class="check-detail">Sandboxed</span></div>
-                <div class="gh-check"><span class="icon-ok" style="font-weight:bold">&#10003;</span><span class="check-name">Cost impact: +$0/mo</span><span class="check-detail">Restoring declared state</span></div>
-                <div class="gh-check"><span class="icon-warn" style="font-weight:bold">!</span><span class="check-name">Requires human approval</span><span class="check-detail">GPU nodepool change</span></div>
-                <div style="margin-top:10px;font-size:11px;color:#8b949e">All policies passed. Awaiting human approval per policy <code>gpu-changes-require-human</code>.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Slack Mock -->
-    <div>
-      <p style="font-size:11px;color:var(--dim);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em">In Slack</p>
-      <div class="slack-mock">
-        <div class="slack-top">
-          <span style="color:#8b8fa3;font-size:14px">#</span>
-          <span class="slack-channel">ops-incidents</span>
-        </div>
-        <div class="slack-body">
-          <div class="slack-msg">
-            <div class="slack-av bot" style="font-size:11px;font-weight:800;color:#fff">L</div>
-            <div class="slack-msg-body">
-              <div class="slack-sender">LEAP Incident Agent <span class="tag">BOT</span><span class="slack-time">2:34 PM</span></div>
-              <div class="slack-text">P2 Alert triaged automatically.</div>
-              <div class="slack-block">
-                <strong>&#9888; payment-service: 5xx rate above threshold</strong><br><br>
-                <strong>Summary:</strong> 5xx errors spiked to 4.2% (threshold: 2%). Root cause appears to be connection pool exhaustion after deployment <code>v2.14.3</code> (deployed 18 min ago).<br><br>
-                <strong>Proposed action:</strong> Execute runbook <code>rollback-last-deploy</code> on payment-service.<br><br>
-                <strong>Estimated impact:</strong> Rollback will restore <code>v2.14.2</code>. 0 data loss. ~90s downtime during switch.
-              </div>
-              <div>
-                <span class="slack-btn primary">&#10003; Approve Rollback</span>
-                <span class="slack-btn">View in PagerDuty</span>
-                <span class="slack-btn">Escalate to Human</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- ARCHITECTURE -->
-<div class="sect container" id="arch">
-  <div class="sect-label">Architecture</div>
-  <h2>How it runs inside your environment</h2>
-  <p class="sub">Agents execute in Firecracker microVMs with strict network isolation. Policy enforcement via OPA. MCP for tool integration. Full audit trail.</p>
-
-  <div class="arch-box">
-    <pre>
-<span class="dim">┌─────────────────────────────────────────────────────────────────┐</span>
-<span class="dim">│</span>  <span class="hl">YOUR ENVIRONMENT</span> (GitHub / GitLab / Jira / Slack / PagerDuty / AWS)  <span class="dim">│</span>
-<span class="dim">├─────────────────────────────────────────────────────────────────┤</span>
-<span class="dim">│</span>                                                                 <span class="dim">│</span>
-<span class="dim">│</span>   <span class="cyn">Events</span> (PR opened, alert fired, ticket created, drift detected) <span class="dim">│</span>
-<span class="dim">│</span>       │                                                          <span class="dim">│</span>
-<span class="dim">│</span>       ▼                                                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">┌─────────────────────────────────┐</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  LEAP Control Plane              │</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  ┌───────────┐  ┌────────────┐  │</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  │</span> <span class="amb">Policy     </span><span class="hl">│  │</span> <span class="cyn">MCP        </span><span class="hl">│  │</span>  ← OPA rules + MCP connectors   <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  │</span> <span class="amb">Engine     </span><span class="hl">│  │</span> <span class="cyn">Connectors </span><span class="hl">│  │</span>    (GitHub, Jira, Slack, AWS...) <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  └───────────┘  └────────────┘  │</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  ┌───────────┐  ┌────────────┐  │</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  │</span> <span class="grn">Audit Log  </span><span class="hl">│  │</span>  Routing    <span class="hl">│  │</span>  ← Every action logged          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">│  └───────────┘  └────────────┘  │</span>                          <span class="dim">│</span>
-<span class="dim">│</span>   <span class="hl">└────────────────┬────────────────┘</span>                          <span class="dim">│</span>
-<span class="dim">│</span>                    │                                             <span class="dim">│</span>
-<span class="dim">│</span>                    ▼                                             <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ IaC      │ │ Review   │ │ Incident │ │ Comply   │</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ Agent    │ │ Agent    │ │ Agent    │ │ Agent    │</span>  ...   <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ ┌──────┐ │ │ ┌──────┐ │ │ ┌──────┐ │ │ ┌──────┐ │</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ │</span><span class="amb">  FC  </span><span class="grn">│ │ │ │</span><span class="amb">  FC  </span><span class="grn">│ │ │ │</span><span class="amb">  FC  </span><span class="grn">│ │ │ │</span><span class="amb">  FC  </span><span class="grn">│ │</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ │</span><span class="amb"> μVM  </span><span class="grn">│ │ │ │</span><span class="amb"> μVM  </span><span class="grn">│ │ │ │</span><span class="amb"> μVM  </span><span class="grn">│ │ │ │</span><span class="amb"> μVM  </span><span class="grn">│ │</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">│ └──────┘ │ │ └──────┘ │ │ └──────┘ │ │ └──────┘ │</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="grn">└──────────┘ └──────────┘ └──────────┘ └──────────┘</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="dim">Each agent runs in Firecracker microVM — hardware-level isolation</span> <span class="dim">│</span>
-<span class="dim">│</span>   <span class="dim">Network allowlist only — no uncontrolled external access</span>        <span class="dim">│</span>
-<span class="dim">│</span>   <span class="dim">Kill switch: any agent can be terminated instantly</span>              <span class="dim">│</span>
-<span class="dim">└─────────────────────────────────────────────────────────────────┘</span>
-    </pre>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- PRICING -->
-<div class="sect container" id="pricing">
-  <div class="sect-label">Pricing</div>
-  <h2>Pay for what agents do, not how many seats you have</h2>
-  <p class="sub">Usage-based pricing. No per-seat licenses. No shelfware. If agents save you money, they cost less than what they save.</p>
-
-  <div class="pricing-grid">
-    <div class="price-card">
-      <div class="price-name">Starter</div>
-      <div class="price-val">Free</div>
-      <div class="price-desc">Get started with 2 agent packs and basic policy enforcement. Up to 500 actions/month.</div>
-      <ul class="price-features">
-        <li>2 agent packs (Review + 1 more)</li>
-        <li>500 actions/month included</li>
-        <li>Basic policy rules</li>
-        <li>GitHub integration</li>
-        <li>Community support</li>
-      </ul>
-      <button class="price-btn sec">Install Free</button>
-    </div>
-    <div class="price-card featured">
-      <div class="price-name" style="color:var(--pri-l)">Team</div>
-      <div class="price-val">$0.10<span class="price-unit"> / action</span></div>
-      <div class="price-desc">All agent packs, full policy engine, compliance center. Pay per action, no commitments.</div>
-      <ul class="price-features">
-        <li>All agent packs (IaC, Review, Incident, Compliance, FinOps)</li>
-        <li>Pay-per-action (no minimum)</li>
-        <li>Full policy engine with custom rules</li>
-        <li>Compliance evidence collection</li>
-        <li>Slack + Jira + PagerDuty integrations</li>
-        <li>Email support + onboarding call</li>
-      </ul>
-      <button class="price-btn pri">Start Free Trial</button>
-    </div>
-    <div class="price-card">
-      <div class="price-name">Enterprise</div>
-      <div class="price-val">Custom</div>
-      <div class="price-desc">Dedicated deployment, custom agent packs, on-prem option, Develeap advisory services included.</div>
-      <ul class="price-features">
-        <li>Everything in Team</li>
-        <li>Custom agent pack development</li>
-        <li>On-prem / VPC deployment option</li>
-        <li>EU AI Act + ISO 42001 compliance pack</li>
-        <li>Develeap architect advisory (monthly)</li>
-        <li>SLA + dedicated support</li>
-        <li>Volume discounts on actions</li>
-      </ul>
-      <button class="price-btn sec">Talk to Sales</button>
-    </div>
-  </div>
-</div>
-
-<hr class="divider">
-
-<!-- WHY DEVELEAP -->
-<div class="sect container">
-  <div class="sect-label">Why Develeap</div>
-  <h2>Built by people who do DevOps, not just sell software</h2>
-  <p class="sub">LEAP agents are built from real-world DevOps delivery experience, not academic research. Every agent pack was battle-tested in production before it was productized.</p>
-
-  <div class="problem-grid">
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--pri-l);font-size:24px">6+ years</div>
-      <div class="prob-txt">of DevOps services delivery. 100+ engineers embedded in enterprise environments. We know what breaks in production because we've been there.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--grn);font-size:24px">Trycycle</div>
-      <div class="prob-txt">Our open-source agentic delivery framework — hill-climbing agents with stateless review cycles. The engine inside LEAP's agent packs.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--cyn);font-size:24px">Custom packs</div>
-      <div class="prob-txt">Need an agent for your specific workflow? Develeap's engineering team builds custom agent packs for enterprise customers. 4-8 weeks from discovery to deployment.</div>
-    </div>
-    <div class="prob-card">
-      <div class="prob-num" style="color:var(--amb);font-size:24px">Advisory</div>
-      <div class="prob-txt">Enterprise tier includes monthly Develeap architect sessions. Not just agents — transformation guidance, governance design, organizational readiness.</div>
-    </div>
-  </div>
 </div>
 
 <footer>
-  <div class="container">
-    <p><strong>LEAP by Develeap</strong> &bull; Governed AI Agents for Engineering Pipelines</p>
-    <p style="margin-top:6px">Product Concept &bull; March 2026 &bull; Confidential</p>
-  </div>
+<p>LEAP by Develeap &bull; All versions &bull; March 2026 &bull; Confidential</p>
 </footer>
 
 </body>
