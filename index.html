@@ -3,83 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEAP by Develeap — All Versions</title>
+<title>LEAP by Develeap</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
-h1{font-size:32px;font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:8px;text-align:center}
-h1 span{background:linear-gradient(135deg,#818cf8,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:14px;color:#5a5a7a;text-align:center;max-width:500px;line-height:1.7;margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:860px;width:100%}
-.card{background:#12121f;border:1px solid #1a1a32;border-radius:12px;padding:24px;transition:all 0.2s;cursor:pointer;text-decoration:none;display:block}
-.card:hover{border-color:rgba(99,102,241,0.4);background:#181830;transform:translateY(-2px)}
-.card .tag{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:10px}
-.card .tag.latest{background:rgba(16,185,129,0.1);color:#10b981}
-.card .tag.v3{background:rgba(245,158,11,0.1);color:#f59e0b}
-.card .tag.v2{background:rgba(99,102,241,0.1);color:#818cf8}
-.card .tag.v1{background:rgba(6,182,212,0.1);color:#06b6d4}
-.card .tag.strat{background:rgba(168,85,247,0.1);color:#a855f7}
-.card h3{font-size:16px;font-weight:800;color:#eeeef8;margin-bottom:6px;letter-spacing:-0.01em}
-.card p{font-size:12px;color:#5a5a7a;line-height:1.6}
-.card .change{font-size:11px;color:#818cf8;margin-top:10px;font-weight:600}
-footer{margin-top:40px;font-size:10px;color:#5a5a7a;text-align:center}
+body{font-family:'Inter',sans-serif;background:#08080e;color:#b0b0cc}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(8,8,14,0.95);backdrop-filter:blur(16px);border-bottom:1px solid #1a1a32;display:flex;align-items:center;padding:0 16px;height:44px;gap:10px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;color:#eeeef8;flex-shrink:0;cursor:pointer}
+.logo-i{width:22px;height:22px;border-radius:5px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#fff}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:5px 12px;border-radius:5px;font-size:10.5px;font-weight:600;color:#5a5a7a;cursor:pointer;transition:all 0.15s;white-space:nowrap;border:1px solid transparent;user-select:none}
+.tab:hover{color:#b0b0cc;background:#12121f}
+.tab.active{color:#818cf8;background:rgba(99,102,241,0.1);border-color:rgba(99,102,241,0.25)}
+.dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.desc{font-size:9px;color:#5a5a7a;flex-shrink:0}
+
+.frame{position:fixed;top:44px;left:0;right:0;bottom:0}
+.frame iframe{width:100%;height:100%;border:none}
+
+.landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 44px);padding:60px 24px;text-align:center;margin-top:44px}
+.landing h1{font-size:34px;font-weight:900;color:#fff;margin-bottom:6px;letter-spacing:-0.02em}
+.landing h1 span{background:linear-gradient(135deg,#818cf8,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.landing .lsub{font-size:13px;color:#5a5a7a;max-width:460px;line-height:1.7;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:760px;width:100%}
+.card{background:#12121f;border:1px solid #1a1a32;border-radius:10px;padding:18px;cursor:pointer;transition:all 0.2s;text-align:left}
+.card:hover{border-color:rgba(99,102,241,0.35);background:#181830;transform:translateY(-1px)}
+.ctag{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:7px}
+.ctag.green{background:rgba(16,185,129,0.12);color:#10b981}
+.ctag.amber{background:rgba(245,158,11,0.12);color:#f59e0b}
+.ctag.blue{background:rgba(99,102,241,0.12);color:#818cf8}
+.ctag.cyan{background:rgba(6,182,212,0.12);color:#06b6d4}
+.ctag.purple{background:rgba(168,85,247,0.12);color:#a855f7}
+.ctag.dim{background:rgba(90,90,122,0.15);color:#5a5a7a}
+.card h3{font-size:13px;font-weight:800;color:#eeeef8;margin-bottom:3px}
+.card p{font-size:10.5px;color:#5a5a7a;line-height:1.5}
+.card .key{font-size:10px;color:#818cf8;margin-top:7px;font-weight:600;line-height:1.4}
+
+@media(max-width:600px){.landing h1{font-size:24px}.grid{grid-template-columns:1fr}.desc{display:none}}
 </style>
 </head>
 <body>
 
-<h1>LEAP <span>Version Hub</span></h1>
-<p class="sub">All iterations of the LEAP product concept. Click any version to view it. V4 is the current recommended version.</p>
-
-<div class="grid">
-
-<a class="card" href="v4.html">
-<div class="tag latest">V4 — Current</div>
-<h3>People + Agents + Training</h3>
-<p>The honest version. DevOps engineers armed with their own agents + methodology for governing all tool agents + ABC training. Hybrid pricing with embedded engineer tier.</p>
-<div class="change">Key: "Embedded Engineer" bridge model. HOW explained week-by-week. Develeap's own Dark Factory agents.</div>
-</a>
-
-<a class="card" href="v3.html">
-<div class="tag v3">V3 — Honest Pivot</div>
-<h3>Tool-Agnostic Implementation</h3>
-<p>After discovering every vendor already ships AI agents. Repositioned as "making your existing tools work together." Dropped Develeap's own agents (mistake corrected in V4).</p>
-<div class="change">Key insight: the gap is organizational, not technological. 75% failure rate (Forrester).</div>
-</a>
-
-<a class="card" href="v2-product.html">
-<div class="tag v2">V2 — Product Page</div>
-<h3>Governed AI Agents (Product Marketing)</h3>
-<p>First "not a dashboard" version. Agent packs deployed into customer CI/CD. GitHub PR mock, Slack mock. Snyk-like model. Per-action pricing.</p>
-<div class="change">Key shift: agents that DO work vs. dashboards that SHOW data.</div>
-</a>
-
-<a class="card" href="v2-dashboard.html">
-<div class="tag v1">V2 — Customer Dashboard</div>
-<h3>AI Delivery Governance Dashboard</h3>
-<p>DORA metrics + AI impact + agent governance + compliance. Customer-facing dashboard with clickable views. (Saar: "too internal — what is the product we sell?")</p>
-<div class="change">Good research: DORA attribution, verification hub, AI trust index. Wrong format.</div>
-</a>
-
-<a class="card" href="v1-internal.html">
-<div class="tag v1">V1 — Internal Platform</div>
-<h3>Develeap Internal Console</h3>
-<p>The first mock. An internal CRM for Develeap consultants to track their customers. (Saar: "this is internal, not what we sell.")</p>
-<div class="change">Lesson: a dashboard for US is not a product for THEM.</div>
-</a>
-
-<a class="card" href="strategy.html">
-<div class="tag strat">Strategy</div>
-<h3>Full Strategic Analysis</h3>
-<p>The complete strategic analysis document. 14 sections covering market shifts, DevOps evolution, strategic options, recommendations, 12-month plan, risks, and messaging.</p>
-<div class="change">Based on: transcript, DORA data, Trycycle analysis, ChatGPT deep search, market research.</div>
-</a>
-
+<div class="topbar">
+  <div class="logo" onclick="home()"><div class="logo-i">L</div>LEAP</div>
+  <div class="tabs">
+    <div class="tab active" data-v="home" onclick="home()">Hub</div>
+    <div class="tab" data-v="v4" onclick="go('v4.html',this)"><span class="dot" style="background:#10b981"></span>V4 Current</div>
+    <div class="tab" data-v="v3" onclick="go('v3.html',this)"><span class="dot" style="background:#f59e0b"></span>V3</div>
+    <div class="tab" data-v="str" onclick="go('strategy.html',this)"><span class="dot" style="background:#a855f7"></span>Strategy</div>
+  </div>
+  <div class="desc" id="desc"></div>
 </div>
 
-<footer>
-<p>LEAP by Develeap &bull; All versions &bull; March 2026 &bull; Confidential</p>
-</footer>
+<div class="frame" id="frame" style="display:none">
+  <iframe id="viewer" src="about:blank"></iframe>
+</div>
+
+<div class="landing" id="landing">
+  <h1>LEAP <span>Version Hub</span></h1>
+  <p class="lsub">LEAP product concept + strategic analysis. Click any version in the top bar — or pick below. V4 is the current version.</p>
+  <div class="grid">
+    <div class="card" onclick="go('v4.html',document.querySelector('[data-v=v4]'))">
+      <div class="ctag green">V4 — Current</div>
+      <h3>People + Agents + Training</h3>
+      <p>DevOps engineers armed with agents + methodology + ABC training. Hybrid pricing.</p>
+      <div class="key">HOW explained. Dark Factory. Embedded engineer bridge.</div>
+    </div>
+    <div class="card" onclick="go('v3.html',document.querySelector('[data-v=v3]'))">
+      <div class="ctag amber">V3 — Honest Pivot</div>
+      <h3>Tool-Agnostic</h3>
+      <p>After finding every vendor ships agents. "Make your tools work together."</p>
+      <div class="key">75% failure rate. Organizational gap, not tech gap.</div>
+    </div>
+    <div class="card" onclick="go('strategy.html',document.querySelector('[data-v=str]'))">
+      <div class="ctag purple">Strategy</div>
+      <h3>Full Analysis</h3>
+      <p>14-section strategic analysis. Market, options, plan, risks.</p>
+      <div class="key">Transcript + DORA + market research.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const descs={
+  'v4.html':'V4: DevOps Engineers + Their Own Agents + ABC Training + Hybrid Pricing',
+  'v3.html':'V3: Tool-agnostic implementation — making existing tools work together',
+  'strategy.html':'Full strategic analysis: market, options, plan, risks, messaging'
+};
+function go(url,tab){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('frame').style.display='block';
+  document.getElementById('viewer').src=url;
+  document.getElementById('desc').textContent=descs[url]||'';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(tab)tab.classList.add('active');
+}
+function home(){
+  document.getElementById('landing').style.display='flex';
+  document.getElementById('frame').style.display='none';
+  document.getElementById('viewer').src='about:blank';
+  document.getElementById('desc').textContent='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-v=home]').classList.add('active');
+}
+</script>
 
 </body>
 </html>
